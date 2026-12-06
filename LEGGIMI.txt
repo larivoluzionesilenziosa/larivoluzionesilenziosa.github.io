@@ -1,0 +1,14 @@
+Terra Libera: i file da mettere online
+
+Carica TUTTI i file di questa cartella, compreso .nojekyll, nel repository GitHub
+chiamato NOMEACCOUNT.github.io (i passi sono nella guida «Terra-Libera-pubblicazione.pdf»).
+
+index.html             l'app
+manifest.webmanifest   nome, colori e icone dell'app installata
+sw.js                  la copia locale che fa funzionare l'app senza rete
+privacy.html           l'informativa sulla privacy (serve al Play Store)
+icon-*.png             le icone
+.nojekyll              fa pubblicare a GitHub anche la cartella .well-known
+
+Per il Play Store servirà anche il file .well-known/assetlinks.json:
+lo dà PWABuilder, e poi quello definitivo il Play Console (vedi la guida).
