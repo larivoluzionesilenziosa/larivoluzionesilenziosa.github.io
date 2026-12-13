@@ -1,5 +1,5 @@
 // Terra Libera: copia locale dell'app, per usarla anche senza rete.
-const VERSIONE = 'terralibera-2026-12-13-2';
+const VERSIONE = 'terralibera-2026-12-13-3';
 const FILE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './privacy.html', './diario.html'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(FILE)).then(() => self.skipWaiting()));
