@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2B1D16">
+<meta name="description" content="Il Diario della Rivoluzione silenziosa: la guida, mese per mese, per costruire una rete di mutualità nella propria città, con i numeri veri del gruppo.">
+<title>Diario della Rivoluzione silenziosa · Terra Libera</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--bg:#F7F4EE;--card:#fff;--ink:#2B1D16;--ink2:#5F4B40;--line:#E5DBCF;--earth:#6E4B37;--top:#2B1D16;--topink:#F7F1E8;--chip:#F0E9DF;--warn:#FFF3D6;--link:#7A4416;--leaf:#23743C;--s1:#23743C;--s2:#3B6FB6;--s3:#D97A22;--crit:#B3261E;--sim:#EEF3FA}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--link)}
+.disp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.02em}
+h2.disp{font-size:19px;margin:0 0 8px}
+h3.sotto{font-size:14px;margin:14px 0 6px}
+header.alto{background:var(--top);color:var(--topink);display:flex;align-items:center;gap:8px;padding:8px 14px;flex-wrap:wrap}
+header.alto h1{font-size:23px;margin:0;flex:1;line-height:1.1;min-width:220px}
+header.alto small{display:block;font:12px system-ui,sans-serif;opacity:.85;letter-spacing:0;margin-top:2px}
+header.alto small a{color:var(--topink)}
+header.alto button{background:transparent;color:var(--topink);border:1px solid #ffffff66;border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+main{max-width:1440px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.stato{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line);margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--chip);border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap}
+.primario{margin-left:auto;background:var(--leaf);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 15px system-ui,sans-serif;cursor:pointer}
+.primario:hover{filter:brightness(.93)}
+.griglia{display:grid;gap:12px;grid-template-columns:1fr}
+.griglia>section{min-width:0}
+.schede{display:none}
+@media(min-width:760px){.griglia{grid-template-columns:minmax(300px,1fr) minmax(300px,1fr)}[data-sez=cruscotto]{grid-column:1/-1}}
+@media(min-width:1240px){.griglia{grid-template-columns:minmax(330px,1.1fr) minmax(300px,.9fr) minmax(400px,1.2fr)}[data-sez=cruscotto]{grid-column:auto}}
+@media(max-width:759px){.schede{display:flex;gap:6px;margin-bottom:10px}
+ body[data-scheda=azioni] [data-sez]:not([data-sez=azioni]),body[data-scheda=mese] [data-sez]:not([data-sez=mese]),body[data-scheda=cruscotto] [data-sez]:not([data-sez=cruscotto]){display:none}}
+.sez-t{font:600 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin:2px 0 6px}
+@media(max-width:759px){.sez-t{display:none}}
+.schede button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px;font:inherit;cursor:pointer}
+.schede button.on{background:var(--top);color:var(--topink)}
+.az{border-top:1px solid var(--line);padding:10px 0}
+.az:first-of-type{border-top:0}
+.az-t{font-weight:600}
+.az-m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 2px;font-size:13px;color:var(--ink2)}
+.fonte{font-size:12px;color:var(--ink2)}
+button.vai{background:var(--card);border:1px solid var(--earth);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;margin:3px 6px 3px 0;text-align:left}
+button.vai:hover{background:var(--chip)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.rif{border:1px solid var(--line);background:var(--chip);border-radius:50%;width:24px;height:24px;padding:0;font:600 12px system-ui,sans-serif;cursor:pointer;color:var(--link)}
+.rif-a{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:2px 8px;font:600 11.5px system-ui,sans-serif;color:var(--link);cursor:pointer}
+.motivo{display:block;font-size:12.5px;color:var(--ink2);margin:0 0 4px}
+details>summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:4px 0}
+ul.cond{list-style:none;padding:0;margin:0}
+ul.cond li{padding:4px 0}
+li.ok::before{content:"✓ ";color:var(--leaf);font-weight:700}
+li.no::before{content:"○ ";color:var(--ink2)}
+.ente{display:inline-flex;align-items:center;border:0;border-radius:6px;padding:1px 7px;font:600 12px/1.5 system-ui,sans-serif;color:#fff;white-space:nowrap;cursor:pointer;vertical-align:baseline}
+.ente:hover{filter:brightness(1.12)}
+.k-int{background:#4A3B33}.k-cibo{background:#2E7D32}.k-cred{background:#1F5F95}.k-ente{background:#6E4B37}.k-ener{background:#8A5200}.k-cura{background:#7B4B9E}.k-ist{background:#4A5A6A}
+.aggancio{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 4px;font-size:13.5px}
+.ag{display:inline-flex;align-items:center;gap:5px}
+.passo-cosa{font-size:13.5px;margin:4px 0}
+.passo-fatto{font-size:12.5px;color:var(--ink2);margin:0 0 4px}
+.sim{font-size:12.5px;background:var(--sim);border-radius:8px;padding:5px 8px;margin:4px 0 6px}
+.cerca{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;margin:4px 0}
+.cerca a,a.app{color:var(--link);border:1px solid var(--line);border-radius:999px;padding:2px 9px;text-decoration:none;background:var(--card);font-size:12.5px}
+.mini{display:flex;gap:4px;margin:0 0 4px}
+.mini span{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 11.5px system-ui,sans-serif;background:var(--chip);color:var(--ink2)}
+.mini span.fatto{background:var(--leaf);color:#fff}
+.mini span.ora{background:var(--top);color:var(--topink)}
+ol.strada{list-style:none;margin:6px 0 0;padding:0}
+ol.strada li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+ol.strada li:first-child{border-top:0}
+ol.strada .n{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif;background:var(--chip);color:var(--ink2)}
+ol.strada li.fatto .n{background:var(--leaf);color:#fff}
+ol.strada li.ora .n{background:var(--top);color:var(--topink)}
+ol.strada li.ora{background:#FBF7F0}
+.spunta{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0;cursor:pointer}
+.spunta:first-of-type{border-top:0}
+.spunta input[type=checkbox]{margin-top:3px;width:18px;height:18px;flex:none}
+.st{font:600 11.5px system-ui,sans-serif;border-radius:999px;padding:1px 8px;background:var(--chip);color:var(--ink2);margin-left:4px;white-space:nowrap}
+.st.ok{background:#DDF0E2;color:#1E6B34}
+.st.av{background:#FFF1CC;color:#7A5200}
+input.piccolo{width:84px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px}
+.scelta select{font:inherit;font-size:13.5px;width:100%;max-width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:6px;margin:4px 0}
+.scelta{display:block}
+.campi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.campi label{display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;color:var(--ink2);gap:3px}
+.campi input,.campi select,input.largo{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input.largo{width:100%}
+.prev{background:var(--chip);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.piu{color:#1E6B34;font-weight:600}.meno{color:var(--crit);font-weight:600}
+.corr{display:flex;flex-wrap:wrap;gap:8px}
+.corr label{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--chip);font-size:13px;cursor:pointer}
+textarea.nota-mese{width:100%;min-height:70px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px}
+.calendario{background:#F3EEF8;border-radius:8px;padding:6px 9px;font-size:13.5px;margin:0 0 6px}
+.fatti{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.reg{font-size:13.5px}
+.reg h4{margin:10px 0 2px;font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.reg p{margin:3px 0}
+.avviso-c{background:var(--warn);border:1px solid #E9D49A;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:14px}
+.gr{width:100%;height:auto;display:block;overflow:visible}
+.gr .grid{stroke:var(--line);stroke-width:1}
+.gr .soglia{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+.gr .ax{font:9px system-ui,sans-serif;fill:var(--ink2)}
+.gr .ax.sg{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.gr .lab{font:600 9.5px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.gr .croce{stroke:var(--ink2);stroke-width:1}
+.gr .area{touch-action:pan-y;cursor:crosshair}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink2);margin:0 0 4px}
+.leg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.tip{position:fixed;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px #0002;pointer-events:none;min-width:150px}
+.tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.barre .riga{display:grid;grid-template-columns:150px 1fr 60px;gap:8px;align-items:center;font-size:13px;margin:7px 0}
+.barre .b{display:block;height:12px;background:var(--s2);border-radius:0 4px 4px 0;min-width:2px}
+.barre .v{text-align:right;font-variant-numeric:tabular-nums}
+#velo{position:fixed;inset:0;background:#2B1D1688;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+#velo[hidden],#pannello[hidden],#avviso[hidden],.tip[hidden]{display:none}
+.modale{background:var(--card);border-radius:14px;max-width:560px;width:100%;padding:18px 20px;box-shadow:0 10px 40px #0004;max-height:90vh;overflow:auto}
+.modale .opzione{display:block;width:100%;text-align:left;margin:10px 0 2px;padding:10px 12px;border:1px solid var(--earth);border-radius:10px;background:var(--card);font:inherit;cursor:pointer}
+.modale .opzione:hover{background:var(--chip)}
+#pannello{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--card);z-index:25;box-shadow:-6px 0 24px #0003;overflow:auto;padding:14px 16px}
+.pann-t{display:flex;gap:6px;position:sticky;top:-14px;background:var(--card);padding:6px 0 8px;z-index:1}
+.pann-t button{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+.pann-t button.on{background:var(--top);color:var(--topink)}
+.pann-t #chiudiPann{margin-left:auto}
+#pannello h3{font-size:15px;margin:14px 0 4px}
+#pannello details{border-top:1px solid var(--line);padding:4px 0}
+#pannello details.evid{background:var(--warn);border-radius:8px;padding:4px 8px}
+#pannello .bl{margin:6px 0;font-size:14px}
+#pannello .conf{background:var(--warn);border-radius:8px;padding:6px 9px}
+table.mappa{border-collapse:collapse;width:100%;font-size:13px;margin:4px 0 8px}
+table.mappa td{border-top:1px solid var(--line);padding:5px 4px;vertical-align:top}
+#avviso{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--top);color:var(--topink);padding:10px 14px;border-radius:10px;max-width:92vw;z-index:40;font-size:14px}
+table.dati{border-collapse:collapse;font-size:12px;width:100%;font-variant-numeric:tabular-nums}
+table.dati th,table.dati td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right}
+table.dati th:first-child,table.dati td:first-child{text-align:left}
+.inizio{max-width:780px;margin:0 auto}
+.inizio fieldset,.modale fieldset{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:10px 14px;background:var(--card)}
+.inizio legend,.modale legend{font-weight:600;padding:0 6px}
+.nota{font-size:13px;color:var(--ink2)}
+.fid{display:inline-block;width:56px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.fid b{display:block;height:100%;background:var(--s2)}
+@media(max-width:759px){.stato{position:static}}
+@media(max-width:560px){.chip{font-size:12.5px;padding:2px 8px}header.alto h1{flex:1 1 100%;font-size:20px}header.alto{justify-content:flex-end}header.alto button{padding:5px 9px;font-size:13px}}
+@media print{
+ header.alto button,.schede,#d-avvisi,.stato .primario,#chiudiD2,button.vai,.cerca,a.app,.scelta,#pannello,#velo,#tip,#avviso,.rif,.rif-a{display:none!important}
+ body{background:#fff}
+ main{padding:0}
+ .griglia{display:block}
+ [data-sez]{display:block!important}
+ .card{break-inside:avoid;border-color:#ccc}
+ .stato{position:static}
+}
+</style>
+</head>
+<body data-scheda="azioni">
+<header class="alto">
+  <h1 class="disp">Diario della Rivoluzione silenziosa<small><a href="./">Terra Libera</a> · la guida della rete, mese per mese</small></h1>
+  <button id="bTeoria" title="Teoria (tasto T)">Teoria</button>
+  <button id="bEnti" title="Enti (tasto E)">Enti</button>
+  <button id="bMenu">Diario</button>
+</header>
+<main id="app"><noscript><div class="card">Il Diario ha bisogno di JavaScript: attivatelo nel browser.</div></noscript></main>
+<div id="velo" hidden></div>
+<aside id="pannello" hidden aria-label="Teoria ed Enti"></aside>
+<div id="tip" class="tip" hidden></div>
+<div id="avviso" role="status" hidden></div>
+<script>
+/* Diario della Rivoluzione silenziosa
+ *
+ * La strada per costruire una rete di mutualità in una città, divisa in sei livelli. Ogni passo dice a quale
+ * ente reale la rete si aggancia. I numeri li scrive il gruppo, dalla sua esperienza; il mese lo chiude il gruppo.
+ * Livelli, soglie, regole della fiducia e termine di paragone («rete curata») vengono dalle simulazioni del progetto:
+ * il modello della rete in una città (300 simulazioni di vent'anni, 250.000 abitanti), la prova della cassa comune,
+ * la prova del patto con soglia.
+ *
+ * Etichette dei testi: [TEORIA] idea del progetto · [PROGRAMMA] il programma e l'app Terra Libera
+ *   [REALTÀ: fonte] norma o fatto documentato · [SIMULAZIONE] ipotesi o risultato delle simulazioni.
+ * Tutto resta nel browser (localStorage): niente account, nessun dato inviato.
+ */
+(function () {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = n => Math.round(n).toLocaleString('it-IT');
+const euro = n => num(n) + ' €';
+const euroBreve = v => Math.abs(v) >= 1000 ? (v / 1000).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' mila' : Math.round(v) + ' €';
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const segno = v => (v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0');
+const COL = { s1: '#23743C', s2: '#3B6FB6', s3: '#D97A22', rif: '#8C7B70' };
+const CHIAVE = 'diario-rivoluzione-silenziosa', TIPO = 'diario-rivoluzione-silenziosa', VERS = 1;
+let dia = null, scheda = 'azioni', GR = [], tipOn = false, tAgg = null;
+
+/* ---------- dalle simulazioni ---------- */
+// [SIMULAZIONE] Modello della rete in una città di 250.000 abitanti, rete condotta con cura («rete curata»), 300 simulazioni
+// di vent'anni: persone coinvolte, valore mediano mese per mese, e mese mediano in cui si completa ogni livello.
+const CURATA = { persone: [12,16,21,23,25,26,26,28,29,30,32,32,33,35,37,38,39,39,40,42,44,46,47,48,49,51,54,55,58,59,61,62,64,66,68,70,73,75,78,81,83,85,88,92,95,99,102,106,110,116,123,128,133,137,144,151,160,168,176,181,190,196,204,213,223,229,237,249,259,265,279,292,296,307,313,320,329,343,354,365,378,392,402,413,424,439,455,468,484,499,511,528,541,556,572,589,604,623,638,654,671,686,701,716,743,761,780,799,824,835,861,880,894,917,932,954,979,1007,1029,1055,1078,1106,1130,1156,1183,1207,1238,1266,1295,1323,1353,1387,1415,1445,1473,1501,1533,1563,1592,1777,1807,1842,1877,1907,1955,1989,2019,2058,2098,2140,2178,2219,2257,2295,2340,2390,2421,2468,2507,2557,2601,2634,2686,2726,2764,2818,2862,2907,2953,2992,3041,3084,3133,3176,3226,3283,3322,3370,3415,3449,3496,3546,3593,3649,3691,3737,3791,3836,3884,3931,3977,4023,4073,4121,4165,4212,4255,4311,4338,4391,4439,4479,4527,4578,4627,4671,4717,4756,4804,4850,4901,4940,4981,5022,5061,5114,5150,5199,5244,5280,5323,5363,5401,5434,5477,5519,5565,5605,5642,5689,5727,5766,5808,5843,5870,5900,5940,5970,6002,6037], livelli: { 1: 3, 2: 39, 3: 74, 4: 136, 5: 171, 6: 213 } };
+// Soglie di persone dei livelli 3-6 per 250.000 abitanti; scalano con gli abitanti, con un minimo per i centri piccoli.
+const SOGLIE = { 3: 300, 4: 1500, 5: 3000, 6: 5000 }, MINIMI = { 3: 50, 4: 100, 5: 200, 6: 300 };
+const sogliaD = (ab, L) => (L === 2 ? 40 : Math.max(MINIMI[L], Math.round(SOGLIE[L] * ab / 250000)));
+
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+// [PROGRAMMA] Il calendario dell'anno
+const CALENDARIO = {
+  1: 'Gennaio: il bilancio della talpa, personale e del nucleo.',
+  3: '8 marzo: la giornata della cura divisa.',
+  5: '1° maggio: la giornata del tempo.',
+  6: 'Giugno: la festa della terra libera, con visite alle cooperative, ai GAS e alle comunità energetiche della zona.',
+  10: 'Ottobre: la settimana della riparazione.',
+  11: 'Fine novembre, il giorno del Black Friday: la giornata della spesa altrove.',
+  12: 'Dicembre: i regali di tempo.',
+};
+
+/* ---------- gli enti a cui la rete si aggancia ---------- */
+const AGGANCI = {
+  nucleo: { sigla: 'Nucleo', nome: 'Il vostro nucleo, senza enti esterni', k: 'k-int', voce: 'T2.3' },
+  gas: { sigla: 'GAS', nome: 'Gruppo di acquisto solidale', k: 'k-cibo', voce: 'E1.1', cerca: ['gruppo di acquisto solidale', 'vendita diretta azienda agricola', 'mercato contadino'] },
+  sala: { sigla: 'Sala', nome: 'Parrocchia, circolo o biblioteca', k: 'k-ist', voce: 'E6.2', cerca: ['biblioteca comunale', 'circolo culturale', 'oratorio'] },
+  banca: { sigla: 'Banca', nome: 'Banca cooperativa: BCC, Banca Etica o MAG', k: 'k-cred', voce: 'E2.4', cerca: ['banca di credito cooperativo', 'Banca Etica', 'MAG mutua per l’autogestione'] },
+  ente: { sigla: 'Ente', nome: 'Ente giuridico: APS, società di mutuo soccorso o cooperativa', k: 'k-ente', voce: 'E3.1', cerca: ['centro di servizio per il volontariato', 'società di mutuo soccorso', 'Legacoop', 'Confcooperative'] },
+  federazione: { sigla: 'Federazione', nome: 'Federazione dei nuclei della città', k: 'k-int', voce: 'T1.2' },
+  centrale: { sigla: 'Centrale', nome: 'Centrale cooperativa', k: 'k-ente', voce: 'E3.5', cerca: ['Legacoop', 'Confcooperative', 'AGCI'] },
+  cer: { sigla: 'CER', nome: 'Comunità energetica rinnovabile', k: 'k-ener', voce: 'E4.1', cerca: ['comunità energetica rinnovabile'] },
+  energia: { sigla: 'Energia', nome: 'Fornitore di luce e gas, scelto insieme', k: 'k-ener', voce: 'E4.3', cerca: ['cooperativa energia rinnovabile'] },
+  coopsociale: { sigla: 'Coop. sociale', nome: 'Cooperativa sociale', k: 'k-cura', voce: 'E5.1', cerca: ['cooperativa sociale'] },
+  comune: { sigla: 'Comune', nome: 'Il Comune', k: 'k-ist', voce: 'E6.1' },
+  fondazione: { sigla: 'Fondazione', nome: 'Fondazione di comunità', k: 'k-ist', voce: 'E7.1', cerca: ['fondazione di comunità'] },
+  rete: { sigla: 'Rete', nome: 'La vostra rete: un’azione dei soci', k: 'k-int', voce: 'T5.1' },
+};
+
+/* ---------- i sei livelli ---------- */
+const LIVELLI = {
+  1: { nome: 'Il nucleo', agganci: ['nucleo', 'gas'], meta: 'Un gruppo che si incontra ogni mese, con una cassa comune e la spesa fatta insieme, da chi produce.' },
+  2: { nome: 'I nuclei del quartiere', agganci: ['nucleo', 'sala'], meta: 'Più nuclei nel quartiere: chi cresce si divide, si fa festa, si racconta che cosa si fa.' },
+  3: { nome: 'La cassa e il credito', agganci: ['nucleo', 'banca'], meta: 'Una cassa comune che può aiutare davvero, e i soldi in una banca che lavora con i soci.' },
+  4: { nome: 'La rete cittadina', agganci: ['federazione', 'ente'], meta: 'I nuclei della città si federano, e la rete diventa un ente che può firmare.' },
+  5: { nome: 'I servizi', agganci: ['cer', 'energia', 'coopsociale'], meta: 'La rete offre servizi veri: l’energia condivisa, un contratto collettivo, uno sportello o la cura.' },
+  6: { nome: 'Il riconoscimento', agganci: ['comune', 'fondazione'], meta: 'Il Comune riconosce la rete con un patto, e una fondazione le dà continuità.' },
+};
+const MESSAGGI = {
+  2: 'Livello 1 completato: il nucleo funziona. Ora i nuclei del quartiere: dividere i nuclei che crescono, fare festa, scrivere il bollettino.',
+  3: 'Livello 2 completato. Ora la cassa comune e la banca.',
+  4: 'Livello 3 completato. Ora la rete cittadina: la federazione e l’ente giuridico.',
+  5: 'Livello 4 completato. Inizia la fase 2, «Rete»: il capitale non vi ignora più e prova a «recuperare», con etichette verdi e offerte mirate.',
+  6: 'Livello 5 completato. Ultimo livello: il riconoscimento, con il Comune e una fondazione.',
+  7: 'Livello 6 completato: la rete è riconosciuta, sostenibile e si replica. La strada del Diario è compiuta; il Diario continua.',
+};
+
+/* ---------- i passi: ognuno con il suo ente ---------- */
+const PASSI = {
+  cassa: { nome: 'Aprire la cassa comune', breve: 'cassa comune', liv: 1, ente: 'nucleo', app: 18, rif: ['T2.3', 'T5.6'],
+    fare: 'Decidete insieme un piccolo versamento al mese, proporzionato al reddito, e a che cosa serve: le emergenze dei soci, chi sciopera, l’assistenza legale. Scegliete chi tiene i conti; per i pagamenti, la doppia firma. I conti si mostrano a ogni incontro.',
+    fatto: 'quando c’è il primo versamento e il registro dei conti è aperto.',
+    sim: 'Con 10 soci che versano 15 € al mese, un aiuto di 400 € a chi perde il lavoro regge 99 volte su 100 in dieci anni. Con 5 soci la cassa è fragile: conviene crescere, o unire le casse.' },
+  produttore: { nome: 'Il primo produttore, o un GAS che c’è già', breve: 'primo produttore', liv: 1, ente: 'gas', app: 10, rif: ['E1.2', 'T5.12', 'E1.1'],
+    fare: 'Cercate un’azienda agricola vicina disposta a rifornire il gruppo: prezzi, ordine minimo, giorno di consegna. Se nella vostra zona c’è già un GAS, potete anche entrare in quello.',
+    fatto: 'quando c’è l’accordo per il primo ordine, o siete entrati in un GAS che esiste già.',
+    scelte: [{ id: 'nuovo', nome: 'Il nostro nucleo compra come un GAS, da un produttore della zona', con: 'un’azienda agricola della zona' },
+      { id: 'esistente', nome: 'Entriamo in un GAS che esiste già', con: 'un GAS che c’è già nella vostra città' }],
+    leggi: 'L. 244/2007, art. 1, c. 266; D.Lgs. 228/2001, art. 4' },
+  distribuzione: { nome: 'La prima distribuzione, con il risparmio scritto', breve: 'prima distribuzione', liv: 1, ente: 'gas', req: 'produttore', traguardo: true, app: 10, rif: ['T2.1', 'T5.2', 'E1.1'],
+    fare: 'Fate il primo ordine insieme e distribuite la spesa. Confrontate gli scontrini con quelli del supermercato e scrivete nel registro quanto avete risparmiato, o quanto avete speso in più.',
+    fatto: 'quando la spesa è distribuita e il confronto è scritto.',
+    sim: 'Le simulazioni ipotizzano che il cibo del GAS costi fra l’8% in meno e il 12% in più del supermercato: per questo si misura, invece di darlo per scontato.' },
+  conto: { nome: 'Il conto della rete in una banca cooperativa', breve: 'conto in banca cooperativa', liv: 3, fid: 4, ente: 'banca', app: 16, rif: ['E2.4', 'E2.1', 'E2.2'],
+    fare: 'Aprite il conto della cassa comune (e, chi vuole, il proprio) in una banca che lavora con i soci e nel territorio. Prima confrontate costi e condizioni: non è un consiglio personale, e per i dubbi si chiede a un consulente indipendente.',
+    fatto: 'quando il conto è aperto nella banca scelta.',
+    scelte: [{ id: 'bcc', nome: 'Una BCC, banca di credito cooperativo del territorio' }, { id: 'etica', nome: 'Banca Etica' },
+      { id: 'mag', nome: 'Una MAG: una persona della rete diventa socia' }],
+    leggi: 'Testo unico bancario, D.Lgs. 385/1993' },
+  aiuto: { nome: 'Il primo aiuto della cassa comune, o il primo prestito accompagnato', breve: 'primo aiuto', liv: 3, fid: 4, req: 'conto', traguardo: true, ente: 'nucleo', app: 18, rif: ['T2.3', 'T5.3', 'E2.3'],
+    fare: 'La cassa comune aiuta un socio in difficoltà con un contributo, che non va restituito. Se serve un prestito, lo concede una banca o una MAG, e la rete accompagna la persona prima e dopo.',
+    fatto: 'quando l’aiuto è dato, o il prestito è concesso.',
+    scelte: [{ id: 'aiuto', nome: 'Un aiuto dalla cassa comune: un contributo, non un prestito', ente: 'nucleo' },
+      { id: 'prestito', nome: 'Un prestito accompagnato da una banca o da una MAG', ente: 'banca' }],
+    sim: 'L’aiuto più alto che una cassa può promettere con il 99% di sicurezza in dieci anni, con 15 € al mese a socio, è di circa 430 € con 10 soci, 940 € con 100, 1.120 € con 1.000.',
+    leggi: 'Testo unico bancario, art. 106' },
+  forma: { nome: 'Un ente giuridico per la rete', breve: 'ente giuridico', liv: 4, fid: 4, traguardo: true, ente: 'ente', rif: ['T1.2', 'T5.3', 'E3.1', 'E3.2', 'E3.3', 'E3.4'],
+    fare: 'Per firmare accordi, aprire un conto a nome della rete o chiedere contributi serve un ente. Prima di scegliere, chiedete a chi lo fa di mestiere: il centro di servizio per il volontariato della vostra provincia, un commercialista, una centrale cooperativa. Lo statuto è pubblico.',
+    fatto: 'quando l’atto costitutivo e lo statuto sono firmati e registrati.',
+    scelte: [{ id: 'aps', nome: 'Associazione di promozione sociale (APS): almeno 7 soci, iscrizione al RUNTS' },
+      { id: 'sms', nome: 'Società di mutuo soccorso' }, { id: 'coop', nome: 'Cooperativa, con il notaio' }],
+    leggi: 'D.Lgs. 117/2017, art. 35; L. 3818/1886; codice civile, art. 2522' },
+  federazione: { nome: 'La federazione cittadina dei nuclei', breve: 'federazione', liv: 4, fid: 4, ente: 'federazione', rif: ['T1.2', 'T5.5', 'T5.3', 'T5.10'],
+    fare: 'Ogni nucleo sceglie un delegato, revocabile in ogni momento. Un patto scritto dice che cosa si decide insieme e che cosa resta ai nuclei. A firmare gli accordi, per tutti, è l’ente giuridico.',
+    fatto: 'quando il patto di federazione è firmato dai nuclei.' },
+  centrale: { nome: 'Aderire a una centrale cooperativa (facoltativo)', breve: 'centrale cooperativa', liv: 4, fid: 4, req: 'forma', ente: 'centrale', rif: ['E3.5', 'E3.4'],
+    fare: 'Le cooperative aderiscono di solito a una delle associazioni nazionali del movimento cooperativo, che le assistono e ne fanno la revisione prevista dalla legge. Non è una condizione del livello.',
+    fatto: 'quando l’adesione è accettata.', leggi: 'D.Lgs. 220/2002' },
+  cer: { nome: 'La comunità energetica rinnovabile', breve: 'comunità energetica', liv: 5, fid: 4, req: 'forma', traguardo: true, ente: 'cer', app: 24, rif: ['T5.6', 'T5.2', 'E4.1', 'E4.2'],
+    fare: 'La CER è un ente a sé, con i suoi soci: famiglie, piccole imprese, enti del Terzo settore, il Comune. Si parte dai tetti disponibili e dalla cabina primaria: utenze e impianti devono stare sotto la stessa.',
+    fatto: 'quando la CER è costituita, l’impianto funziona e la domanda al GSE è presentata.',
+    scelte: [{ id: 'condominio', nome: 'Con un condominio', con: 'un condominio' },
+      { id: 'quartiere', nome: 'Con la parrocchia e le piccole imprese del quartiere', con: 'la parrocchia e le piccole imprese del quartiere' },
+      { id: 'comune', nome: 'Con il Comune (fiducia +1)', con: 'il Comune' }],
+    leggi: 'D.Lgs. 199/2021, art. 31; regole del GSE' },
+  patto: { nome: 'Il contratto collettivo dell’energia, con un patto con soglia', breve: 'contratto collettivo dell’energia', liv: 5, fid: 4, req: 'forma', soglia: true, traguardo: true, ente: 'energia', patti: true, rif: ['T5.1', 'T5.2', 'E4.3'],
+    fare: 'Scegliete insieme il fornitore di luce e gas e le condizioni. Poi raccogliete le adesioni: «cambio fornitore se lo fanno almeno in N». Se alla data stabilita la soglia non è raggiunta, nessuno cambia e nessuno ci rimette.',
+    fatto: 'quando la soglia è raggiunta e si cambia tutti insieme.',
+    scelte: [{ id: '5', nome: 'Soglia: il 5% delle persone della rete' }, { id: '10', nome: 'Soglia: il 10%' }, { id: '15', nome: 'Soglia: il 15%' }],
+    sim: 'Per le azioni facili come questa, il patto con soglia porta da una su quattro a quasi una su due le comunità in cui l’azione si diffonde.' },
+  sciopero: { nome: 'Lo sciopero della spesa, con un patto con soglia', breve: 'sciopero della spesa', liv: 5, fid: 4, soglia: true, ripetibile: true, ente: 'rete', app: 14, patti: true, rif: ['T5.1', 'T5.11'],
+    fare: 'Ogni anno, a fine novembre, una giornata di spesa altrove. Uno sciopero più ampio solo con un patto con soglia e un obiettivo preciso; i boicottaggi solo su richiesta di chi lavora nell’azienda e con informazioni verificate.',
+    fatto: 'quando la soglia è raggiunta e lo sciopero si fa. Si può ripetere.',
+    scelte: [{ id: '5', nome: 'Soglia: il 5% delle persone della rete' }, { id: '10', nome: 'Soglia: il 10%' }] },
+  cura: { nome: 'Uno sportello o un servizio di cura', breve: 'sportello o cura', liv: 5, fid: 4, req: 'forma', ente: 'coopsociale', app: 23, rif: ['T3.2', 'E5.1'],
+    fare: 'Uno sportello di orientamento (lavoro, casa, bollette, diritti) o un servizio di cura (anziani, bambini), con chi lo fa di mestiere. Se il Comune pubblica un avviso di co-progettazione, la rete può partecipare.',
+    fatto: 'quando lo sportello o il servizio apre.',
+    scelte: [{ id: 'privato', nome: 'Un accordo con una cooperativa sociale', ente: 'coopsociale' },
+      { id: 'pubblico', nome: 'In co-progettazione con il Comune, se c’è un avviso (fiducia +1)', ente: 'comune' }],
+    leggi: 'L. 381/1991; D.Lgs. 117/2017, art. 55' },
+  comune: { nome: 'Il patto di collaborazione con il Comune', breve: 'patto con il Comune', liv: 6, fid: 6, req: 'federazione', traguardo: true, ente: 'comune', app: 35, rif: ['T1.3', 'T5.5', 'T5.7', 'E6.1'],
+    fare: 'Molti Comuni hanno un regolamento per i beni comuni. La rete propone un patto (uno spazio da curare, un servizio, un’attività per il quartiere) e lo firma con il Comune.',
+    fatto: 'quando il patto è firmato.', leggi: 'Costituzione, art. 118, c. 4; regolamenti comunali sui beni comuni' },
+  fondazione: { nome: 'Una fondazione per la rete', breve: 'fondazione', liv: 6, fid: 6, ente: 'fondazione', rif: ['T3.1', 'E7.1'],
+    fare: 'Una fondazione dà continuità e risorse. Si può collaborare con una fondazione di comunità che esiste già, o costituirne una, se c’è il patrimonio.',
+    fatto: 'quando c’è un accordo firmato con la fondazione, o la fondazione nuova è costituita.',
+    scelte: [{ id: 'collaborare', nome: 'Collaborare con una fondazione di comunità che esiste già' },
+      { id: 'costituire', nome: 'Costituirne una: patrimonio di almeno 30.000 €' }],
+    leggi: 'D.Lgs. 117/2017, art. 22' },
+};
+const ORDINE = ['cassa', 'produttore', 'distribuzione', 'conto', 'aiuto', 'forma', 'federazione', 'centrale', 'cer', 'patto', 'cura', 'sciopero', 'comune', 'fondazione'];
+
+/* ---------- le azioni del mese ---------- */
+const AZIONI_D = [
+  { id: 'incontro', testo: 'Gli incontri del mese: il cerchio, i conti, le decisioni, la festa', rif: ['T4.2'],
+    aiuto: () => 'Ogni nucleo, una volta al mese: è il cuore della rete. Se gli incontri saltano due mesi di fila, il Diario ve lo ricorda.' },
+  { id: 'porta', testo: 'Porta a porta, o un incontro di condominio', rif: ['T4.1', 'T5.8'], aiuto: () => 'Meglio poche porte, ma seguite: chi si avvicina va accolto e richiamato.' },
+  { id: 'rendiconto', testo: 'Il rendiconto semestrale: la cassa, le misure, le decisioni', rif: ['T4.2', 'T5.6'],
+    aiuto: x => { const r = 6 - (x.m - x.ultimoRendiconto); return r <= 0 ? 'Tocca questo mese: se salta, la fiducia scende di 1.' : `Il prossimo tocca fra ${r} ${r === 1 ? 'mese' : 'mesi'}.`; } },
+  { id: 'bollettino', liv: 2, testo: 'Il bollettino del mese', rif: ['T2.1', 'T5.7'], aiuto: x => `Un foglio: che cosa avete fatto, quanto avete risparmiato, che cosa viene dopo. Numeri usciti finora: ${x.bollettini}.` },
+  { id: 'festa', liv: 2, numero: true, ente: 'sala', testo: 'La festa della terra libera: quante persone sono venute?', rif: ['T4.2', 'T5.7', 'E6.2'],
+    aiuto: () => 'È riuscita da 15 persone in su. Lasciate 0 se questo mese non c’è stata.' },
+  { id: 'facilitatore', liv: 2, testo: 'Una persona si è formata come facilitatore', rif: ['T4.4'], aiuto: () => 'Il facilitatore avvia un nucleo nuovo. Aggiornate anche il numero dei facilitatori.' },
+  { id: 'gemmazione', liv: 2, testo: 'Un nucleo si è diviso in due', rif: ['T4.4', 'T5.9'], aiuto: () => 'Conviene dividere presto, sopra le 24 persone. Aggiornate anche il numero dei nuclei.' },
+  { id: 'cerchio', testo: 'Cerchio aperto a chi usa solo un servizio', rif: ['T4.3', 'T5.11'], app: 30, aiuto: () => 'Porta dentro i nuclei chi usa soltanto un servizio della rete.',
+    req: x => (aderentiD(x.b) > 0 ? null : 'Non ci sono ancora aderenti ai servizi.') },
+  { id: 'campagna', liv: 3, testo: 'Una campagna per la cassa comune', rif: ['T2.3'], app: 18, aiuto: () => 'Ogni tanto, per esempio ogni tre mesi. Aggiornate la cassa comune nei numeri del mese.' },
+];
+const STATI_D = [
+  { id: 'scuola', liv: 2, testo: 'La scuola dei facilitatori è attiva', rif: ['T4.4'], aiuto: 'Un po’ di tempo ogni mese per formare chi avvierà i nuclei nuovi.' },
+  { id: 'personale', liv: 4, testo: 'C’è una persona pagata part-time', rif: ['T2.2'], aiuto: 'Nelle simulazioni si prende solo quando le quote coprono 1,3 volte i costi, personale compreso.' },
+];
+const EVENTI_D = [
+  { id: 'aiutato', testo: 'Un socio in difficoltà è stato aiutato dalla cassa comune', breve: 'socio aiutato', fid: 1, rif: ['T2.3', 'T5.4'] },
+  { id: 'visite', testo: 'Un socio anziano o malato: abbiamo organizzato visite e aiuto', breve: 'visite e aiuto', fid: 1, rif: ['T4.2', 'T5.4'] },
+  { id: 'stampa', testo: 'Un giornale o un giornalista ha raccontato la rete', breve: 'la rete raccontata', fid: 1, rif: ['T5.7'] },
+  { id: 'critica_si', testo: 'È arrivata una critica e abbiamo risposto', breve: 'critica con risposta', fid: 0, rif: ['T4.2'] },
+  { id: 'critica_no', testo: 'Una critica è rimasta senza risposta', breve: 'critica senza risposta', fid: -1, rif: ['T4.2'] },
+  { id: 'lite', testo: 'Una lite fra soci non si è risolta', breve: 'lite non risolta', fid: -1, rif: ['T5.6'] },
+  { id: 'offerta', testo: 'Una banca o un’azienda ha fatto offerte mirate ai vostri soci', breve: 'offerte mirate ai soci', fid: -1, rif: ['E2.4'] },
+  { id: 'energia', testo: 'Il prezzo dell’energia è salito, e il risparmio della comunità energetica o del contratto collettivo si è visto', breve: 'risparmio sull’energia', fid: 1, rif: ['E4.1'],
+    req: x => (x.fatti.cer || x.fatti.patto ? null : 'Vale quando la comunità energetica o il contratto collettivo ci sono già.') },
+  { id: 'avviso', testo: 'Il Comune ha pubblicato un avviso di co-progettazione', breve: 'avviso del Comune', fid: 0, rif: ['T3.2'], dopo: x => { x.avviso = x.m + 6; } },
+  { id: 'recupero', testo: 'Un’azienda ha lanciato un’offerta «verde» o «a chilometro zero» rivolta ai vostri aderenti', breve: 'offerta di recupero', fid: 0, rif: ['T1.3'] },
+];
+const IMPOSSIBILI = [
+  { nome: 'Fondare una banca', perche: 'Servono un capitale minimo di milioni di euro e l’autorizzazione della Banca centrale europea.', fonte: 'Testo unico bancario; vigilanza della BCE', rif: ['E2.4'] },
+  { nome: 'Far prestare denaro alla cassa comune in modo sistematico', perche: 'Aiuti e contributi sì. I prestiti passano da una MAG o da un microcredito bancario accompagnato: prestare in modo professionale è un’attività riservata.', fonte: 'Testo unico bancario, art. 106; il confine esatto va verificato con un legale', rif: ['T2.3'] },
+  { nome: 'Creare una MAG', perche: 'Una MAG non nasce da un quartiere: si entra in una MAG che esiste già, se nella regione ne opera una.', fonte: 'Storia e statuti delle MAG', rif: ['E2.2'] },
+  { nome: 'Chiedere gli incentivi della comunità energetica con utenze sotto cabine primarie diverse', perche: 'Utenze e impianti devono stare sotto la stessa cabina primaria.', fonte: 'Regole del Ministero dell’ambiente e della sicurezza energetica e del GSE', rif: ['E4.1'] },
+  { nome: 'Aprire uno sportello per conto del Comune senza avviso pubblico', perche: 'Serve la co-progettazione. Uno sportello dell’associazione, con una cooperativa sociale, invece si può aprire.', fonte: 'D.Lgs. 117/2017, art. 55', rif: ['T3.2'] },
+  { nome: 'Azioni nascoste o ingannevoli', perche: 'Il programma lavora a viso aperto: statuti pubblici, nessun inganno.', fonte: 'Le regole del programma', rif: ['T1.1'] },
+];
+
+/* ---------- Teoria ed Enti ---------- */
+const TEORIA = [
+  { cap: '1. La strada e le sue tappe', voci: [
+    { id: 'T1.1', titolo: 'Le regole: a viso aperto',
+      teoria: '[PROGRAMMA: le regole] Il programma è nonviolento e lavora a viso aperto: nessun danno a persone o cose, nessun inganno, statuti pubblici. «Silenziosa» vuol dire senza rumore, non clandestina.',
+      realta: '[REALTÀ: D.Lgs. 117/2017; codice civile] Gli enti che il Diario propone (associazione, società di mutuo soccorso, cooperativa, comunità energetica) hanno statuti depositati in registri pubblici, il RUNTS o il registro delle imprese, e rendono conto ai soci.',
+      diario: 'Il Diario non propone azioni nascoste. In fondo ai passi, l’elenco «Che cosa non si può fare» spiega che cosa la legge non permette, e perché.' },
+    { id: 'T1.2', titolo: 'La rete cittadina e la federazione',
+      teoria: '[PROGRAMMA: la federazione] I nuclei di una città formano una rete cittadina; le reti cittadine, una rete nazionale. I delegati si possono revocare in ogni momento, e ogni decisione si prende al livello più basso possibile. [TEORIA] L’idea federale viene da Proudhon e da Bookchin (voci 5.3 e 5.5).',
+      realta: '[REALTÀ: art. 35 CTS; L. 3818/1886; art. 2522 c.c.] Per firmare accordi, aprire un conto a nome della rete o chiedere contributi serve un ente: un’associazione di promozione sociale (almeno 7 soci), una società di mutuo soccorso o una cooperativa. La federazione può restare un patto fra nuclei, ma chi firma deve essere un ente.',
+      diario: 'Il livello 4 chiede la federazione e un ente giuridico. [SIMULAZIONE] Nelle simulazioni la federazione nasce quando i nuclei sono almeno una dozzina.' },
+    { id: 'T1.3', titolo: 'Le fasi e le due soglie: perché la strada arriva al 2%',
+      teoria: '[TEORIA] L’erosione procede per soglie. La soglia di efficacia è il punto in cui un’alternativa sostituisce davvero il capitale in un settore o in un territorio: una cassa rurale che copre i bisogni di credito di una comunità, una comunità energetica che copre i consumi del paese. La soglia di massa è il punto in cui le alternative diventano una forza riconosciuta, capace di ottenere protezione dalle istituzioni e di cambiare il senso comune. [PROGRAMMA: le fasi] Il programma misura le fasi in quota di popolazione: Seme fino all’1%, Rete dall’1 al 5%, Soglia dal 10 al 25% in molte comunità, Maggioranza oltre la metà.',
+      realta: '[SIMULAZIONE: ipotesi prudente] Nel modello della città una rete curata arriva al 2% degli abitanti in circa 18 anni, e una sola città non va oltre il 3-4%. Per questo il Diario si ferma al 2%: è il traguardo realistico di una città. Le fasi successive chiedono molte città insieme.',
+      diario: 'Il livello 5 (comunità energetica, contratto collettivo, sportello) traduce la soglia di efficacia. Il livello 6 (il 2% degli abitanti, il patto con il Comune, la fondazione) traduce la soglia di massa nella sua forma minima: la protezione delle istituzioni. Dal livello 3 le soglie di persone sono proporzionali agli abitanti che scrivete all’inizio.' },
+  ] },
+  { cap: '2. L’economia della mutualità', voci: [
+    { id: 'T2.1', titolo: 'L’erosione della spesa e il risparmio scritto',
+      teoria: '[TEORIA: Wright] Il sistema si trasforma per gradi, con istituzioni e pratiche che ne riducono la centralità: ogni spesa che passa da un GAS, da una cassa comune o da una comunità energetica è un pezzo di questa erosione.',
+      realta: '[REALTÀ: L. 244/2007, art. 1, c. 266] I GAS comprano insieme e distribuiscono ai soli aderenti, senza ricarico. Il risparmio rispetto al supermercato non è garantito: dipende dai prodotti e dai produttori. [SIMULAZIONE] Le simulazioni ipotizzano che il cibo del GAS costi fra l’8% in meno e il 12% in più.',
+      diario: 'La prima distribuzione del GAS chiede di scrivere il risparmio: è il primo traguardo che tutti possono verificare (fiducia +1). Il bollettino è il posto dove raccontarlo.' },
+    { id: 'T2.2', titolo: 'Due casse: la cassa della rete e la cassa comune',
+      teoria: '[PROGRAMMA] La cassa della rete paga le spese comuni: la sala, il bollettino, più avanti il commercialista e l’assicurazione dei volontari. La cassa comune è un’altra cosa: il fondo di aiuto reciproco, con un versamento mensile piccolo, proporzionato al reddito.',
+      realta: '[REALTÀ: prassi da verificare] Nei GAS la quota associativa è di solito annuale e modesta: i prodotti si pagano a parte, senza ricarico.',
+      diario: 'Il Diario non fissa le quote: le decide il nucleo. Ogni mese scrivete le due casse come sono davvero. [SIMULAZIONE] Le simulazioni usano due esempi: per la città, 24 € l’anno a persona per la rete, con il 10% alla cassa comune; per la cassa comune da sola, 15 € al mese a socio.' },
+    { id: 'T2.3', titolo: 'La cassa comune: aiuti sì, prestiti no',
+      teoria: '[PROGRAMMA: A18] La cassa comune è il fondo di aiuto reciproco del nucleo: per le emergenze dei soci, per chi sciopera, per l’assistenza legale. Regole d’oro: statuto chiaro, conti visibili a tutti, doppia firma per i pagamenti, nessuna promessa di rendimento. [TEORIA: Proudhon] Il mutualismo mette relazioni reciproche al posto della dipendenza (voce 5.3).',
+      realta: '[REALTÀ: TUB, art. 106] Concedere finanziamenti al pubblico è un’attività riservata agli intermediari autorizzati. Una cassa comune può dare aiuti e contributi; i prestiti passano da una MAG o da una banca, con il microcredito accompagnato. Il confine esatto va verificato con un legale.',
+      diario: 'Il livello 3 chiede una cassa comune di almeno 1.500 € e un primo aiuto, o un prestito accompagnato. [SIMULAZIONE] Con 10 soci che versano 15 € al mese, un aiuto di 400 € a chi perde il lavoro regge 99 volte su 100 in dieci anni; con 5 soci la cassa è fragile. Unire le casse fa crescere l’aiuto sicuro: circa 940 € con 100 soci, circa 1.120 € con 1.000.' },
+    { id: 'T2.4', titolo: 'Quanto tempo ci vuole',
+      teoria: '[TEORIA: la pazienza strategica] Un’erosione troppo lenta si esaurisce; una troppo rapida produce danni (voce 5.8). Fra le due c’è una strada, e la trasformazione si misura in decenni, non in anni.',
+      realta: '[SIMULAZIONE] Nel modello della città (300 simulazioni di vent’anni, 250.000 abitanti) una rete curata completa di solito il livello 1 in 3 mesi, il 2 in poco più di 3 anni, il 3 in circa 6, il 4 in circa 11, il 5 in circa 14, il 6 in circa 18. Una rete media arriva al 2% verso i 24 anni; una rete frettolosa si scioglie sempre, di solito entro due anni.',
+      diario: 'Nel cruscotto la linea tratteggiata «rete curata» mostra dove arriva di solito una rete condotta con cura, mese per mese. È un termine di paragone, non una scadenza: la vostra città, il vostro quartiere e il vostro tempo sono diversi.' },
+  ] },
+  { cap: '3. Gli enti e i loro limiti', voci: [
+    { id: 'T3.1', titolo: 'La fondazione: si può costituire, con un patrimonio',
+      teoria: '[PROGRAMMA] Al livello 6 la rete cerca un alleato che le dia continuità e risorse.',
+      realta: '[REALTÀ: art. 22 CTS] Un gruppo di cittadini può costituire una fondazione: per la personalità giuridica come ente del Terzo settore servono almeno 30.000 € di patrimonio. In Italia le fondazioni di comunità sono nate per lo più con il sostegno delle fondazioni di origine bancaria, dalla fine degli anni Novanta.',
+      diario: 'Al livello 6 si sceglie: collaborare con una fondazione di comunità che esiste già, oppure costituirne una, se c’è il patrimonio.',
+      attenzione: 'Si sente dire che una fondazione di comunità non si può creare dal basso. Non è così: l’ostacolo è il patrimonio, non la legge.' },
+    { id: 'T3.2', titolo: 'Lo sportello: accordo privato o co-progettazione',
+      teoria: '[PROGRAMMA: A23] La cura non resta un affare privato delle famiglie: la rete la divide e la organizza insieme.',
+      realta: '[REALTÀ: L. 381/1991; art. 55 CTS] Un’associazione può aprire un proprio sportello di informazione e orientamento d’accordo con una cooperativa sociale: è un accordo fra privati. Se il servizio è del Comune servono la co-programmazione e la co-progettazione dell’art. 55 del Codice del Terzo settore, con un avviso pubblico.',
+      diario: 'Al livello 5 lo sportello parte con una cooperativa sociale oppure, se il Comune apre un avviso, in co-progettazione (fiducia +1). Quando il Comune pubblica un avviso, segnatelo fra le cose successe nel mese: il Diario lo considera aperto per sei mesi.' },
+  ] },
+  { cap: '4. Crescita, fiducia, abbandoni', voci: [
+    { id: 'T4.1', titolo: 'Perché la crescita troppo rapida si paga',
+      teoria: '[TEORIA] Un’erosione troppo rapida produce danni: Keynes lo vede sul piano dell’economia (voce 5.8), il Diario sul piano del gruppo.',
+      realta: '[SIMULAZIONE: valori del modello, da documentare] Chi è appena entrato se ne va più spesso di chi c’è da tempo: il modello usa il 16% di abbandoni nel primo anno e il 9% dopo. Una rete che cresce troppo in fretta è fatta quasi solo di persone nuove.',
+      diario: 'Se, sopra le 50 persone, la rete cresce più dell’8% al mese per tre mesi di fila, il Diario vi consiglia un mese di consolidamento: niente porta a porta, cura di chi è appena arrivato.' },
+    { id: 'T4.2', titolo: 'La fiducia e i rendiconti',
+      teoria: '[PROGRAMMA: il nucleo] Ogni incontro mensile ha quattro tempi: il cerchio, i conti (la cassa e le misure), le decisioni, la festa. I ruoli girano. La fiducia si costruisce con prove che tutti possono verificare.',
+      realta: '[REALTÀ: art. 13 CTS; codice civile] Gli enti del Terzo settore e le cooperative devono approvare un bilancio e renderne conto ai soci: rendicontare è una buona pratica, e anche un obbligo.',
+      diario: '[SIMULAZIONE: regole del modello] La fiducia va da 0 a 10 e parte da 4. Il Diario la calcola da ciò che è successo davvero: +1 per il rendiconto semestrale, −1 se salta; +1 per la prima festa riuscita (almeno 15 persone) e poi per una festa riuscita all’anno; +1 per ogni traguardo verificabile (la prima distribuzione, il primo aiuto, l’ente giuridico, la comunità energetica, il contratto collettivo dell’energia, il patto con il Comune); +1 per la comunità energetica o lo sportello fatti con il Comune e per lo sciopero della spesa riuscito; +1 o −1 per alcune cose successe nel mese. Se la vostra impressione è diversa, la correggete di un punto. Nelle simulazioni, sotto 4 i passi con le istituzioni si bloccano e le persone se ne vanno di più.' },
+    { id: 'T4.3', titolo: 'Gli abbandoni e il guscio vuoto',
+      teoria: '[TEORIA: Luxemburg] Un progetto collettivo non deve separarsi dalle persone che dovrebbe rappresentare (voce 5.11). Una rete con molti aderenti ma pochi partecipanti è un guscio vuoto.',
+      realta: '[SIMULAZIONE: da documentare] Chi usa solo un servizio, come un contratto o una bolletta, è legato meno di chi partecipa a un nucleo: il modello assume abbandoni del 15% l’anno per gli aderenti e del 9% per chi è nei nuclei da tempo.',
+      diario: 'Il cruscotto mostra il divario fra il totale e i membri dei nuclei. Il livello 6 chiede abbandoni non oltre il 12% in un anno e almeno quattro persone su dieci dentro i nuclei. Il cerchio aperto aiuta a portarle dentro.' },
+    { id: 'T4.4', titolo: 'Dividersi: replicare, non ingrandire',
+      teoria: '[PROGRAMMA: il nucleo] Un nucleo va da cinque a trenta persone che si conoscono o possono conoscersi: quando cresce troppo, se ne fa un altro. [TEORIA: Hayek, Scott] Il sapere utile è sparso e locale (voci 5.9 e 5.10).',
+      realta: '[REALTÀ: da verificare] Molti GAS restano piccoli per scelta, e quando crescono ne nasce uno nuovo.',
+      diario: 'Quando un nucleo supera le 24 persone conviene dividerlo, se c’è un facilitatore pronto. [SIMULAZIONE] Nel modello due nuclei da 15 portano più persone di uno da 30, e un nucleo oltre le 30 persone ne porta la metà e ne perde di più.' },
+  ] },
+  { cap: '5. Gli autori', nota: 'Gli autori che il Diario traduce in un passo concreto. Il progetto ne discute anche altri, come Gorz, Latouche, Spinoza, Reich, Fromm, Marcuse, Deleuze e Guattari, Han e Fisher: i loro temi (il tempo liberato, la decrescita, le catene di dentro) stanno nell’app Terra Libera, fra «Le idee».', voci: [
+    { id: 'T5.1', autore: 'Olson', titolo: 'Mancur Olson: l’azione collettiva', opera: 'La logica dell’azione collettiva (1965)',
+      teoria: '[TEORIA: Olson] Si può godere di un risultato collettivo senza contribuire a ottenerlo: per un movimento che vive di partecipazione volontaria è il problema centrale. Il progetto risponde con il patto con soglia, un impegno che scatta solo quando si raggiunge un numero stabilito di adesioni: così nessuno rischia da solo.',
+      realta: '[REALTÀ] Il meccanismo «tutto o niente» si usa nella pratica, per esempio nelle raccolte fondi in cui si paga solo se si raggiunge l’obiettivo. [SIMULAZIONE] Nelle simulazioni il patto con soglia porta da una su quattro a quasi una su due le comunità in cui un’azione facile si diffonde; per le azioni rischiose funziona solo dopo la protezione della cassa comune e della tutela legale.',
+      diario: 'Il contratto collettivo dell’energia (livello 5) e lo sciopero della spesa: raccogliete le adesioni e scrivetene il numero; se la soglia è raggiunta si parte tutti insieme, altrimenti nessuno ci rimette.' },
+    { id: 'T5.2', autore: 'Wright', titolo: 'Erik Olin Wright: la strategia dell’erosione', opera: 'Envisioning Real Utopias (2010); How to Be an Anticapitalist in the Twenty-First Century (2019)',
+      teoria: '[TEORIA: Wright] Il capitalismo si può erodere: trasformarlo per gradi con cooperative, istituzioni democratiche e forme economiche che ne riducono la centralità. Il progetto aggiunge ciò che serve per cambiare scala: collegare le alternative, proteggerle e portarle oltre la soglia di massa, a partire dal patto con soglia.',
+      realta: '[REALTÀ] GAS, cooperative, mutue e comunità energetiche esistono, e la legge italiana le riconosce. Resta aperta la domanda di Wright: quanto possono crescere senza essere riassorbite.',
+      diario: 'La prima distribuzione del GAS, con il risparmio scritto, è il primo atto di erosione. Le soglie dei livelli 5 e 6 traducono la soglia di efficacia e la soglia di massa (voce 1.3).' },
+    { id: 'T5.3', autore: 'Proudhon', titolo: 'Pierre-Joseph Proudhon: mutualismo e federalismo', opera: 'Sistema delle contraddizioni economiche (1846); Del principio federativo (1863)',
+      teoria: '[TEORIA: Proudhon] Il mutualismo mette relazioni reciproche e organizzazioni autonome al posto della dipendenza gerarchica. Il federalismo permette a queste organizzazioni di coordinarsi senza consegnare tutto il potere a un centro.',
+      realta: '[REALTÀ: L. 3818/1886] Le società di mutuo soccorso, regolate in Italia dal 1886, e le banche di credito cooperativo sono eredi concreti del mutualismo.',
+      diario: 'La cassa comune, l’aiuto o il prestito del livello 3, la società di mutuo soccorso fra gli enti giuridici, la federazione del livello 4.' },
+    { id: 'T5.4', autore: 'Kropotkin', titolo: 'Pëtr Kropotkin: il mutuo appoggio', opera: 'Il mutuo appoggio (1902)',
+      teoria: '[TEORIA: Kropotkin] Contro l’idea che solo la competizione organizzi la società: la cooperazione aiuta le comunità a sopravvivere e a crescere, e la solidarietà è una capacità sociale, non solo un sentimento.',
+      realta: '[REALTÀ] In Italia il mutuo soccorso ha una storia lunga: dall’Ottocento le società di mutuo soccorso aiutano i soci in malattia e in vecchiaia.',
+      diario: 'Fra le cose successe nel mese: «un socio in difficoltà è stato aiutato dalla cassa comune» e «visite e aiuto a un socio anziano o malato». Nel Diario valgono fiducia +1.' },
+    { id: 'T5.5', autore: 'Bookchin', titolo: 'Murray Bookchin: il municipalismo libertario', opera: 'I limiti della città (1974); From Urbanization to Cities (1995)',
+      teoria: '[TEORIA: Bookchin] La crisi ecologica è legata alle gerarchie e ai rapporti di dominio; la risposta sono assemblee popolari, democrazia diretta e confederazioni di comunità. Bookchin dà al progetto la dimensione del territorio e della federazione.',
+      realta: '[REALTÀ: Costituzione, art. 118, c. 4] Gli enti pubblici devono favorire l’iniziativa autonoma dei cittadini nelle attività di interesse generale; molti Comuni hanno regolamenti per i patti di collaborazione sui beni comuni, a partire da Bologna nel 2014.',
+      diario: 'La federazione con delegati revocabili (livello 4) e il patto con il Comune (livello 6). Nel Diario il municipalismo si ferma alla collaborazione: la rete non governa il Comune.' },
+    { id: 'T5.6', autore: 'Ostrom', titolo: 'Elinor Ostrom: il governo dei beni comuni', opera: 'Governare i beni collettivi (1990)',
+      teoria: '[TEORIA: Ostrom] Le comunità possono gestire risorse condivise con regole chiare, controllo reciproco, responsabilità e modi per risolvere i conflitti. Contro la «tragedia dei beni comuni», la domanda diventa come amministrarli.',
+      realta: '[REALTÀ] Ostrom ha ricevuto il Nobel per l’economia nel 2009 per i suoi studi su casi reali: pascoli, foreste, sistemi di irrigazione. Una comunità energetica deve stabilire nello statuto o nel regolamento come ripartire i benefici fra i membri.',
+      diario: 'La cassa comune con i conti visibili e la doppia firma, il rendiconto semestrale (il controllo reciproco), le regole della comunità energetica, le liti da risolvere presto.' },
+    { id: 'T5.7', autore: 'Gramsci', titolo: 'Antonio Gramsci: l’egemonia e il senso comune', opera: 'Quaderni del carcere (1929-1935)',
+      teoria: '[TEORIA: Gramsci] Il potere si regge anche sull’egemonia culturale, che fa sembrare naturale e inevitabile un certo ordine sociale. La rivoluzione silenziosa è anche una trasformazione delle abitudini, che precede e accompagna il cambiamento delle istituzioni.',
+      realta: '[SIMULAZIONE] Il senso comune non si misura direttamente: il Diario usa segni indiretti, come la fiducia, le feste e i racconti sui giornali.',
+      diario: 'Il bollettino, la festa, «un giornale ha raccontato la rete»; e il patto con il Comune come riconoscimento (livello 6).' },
+    { id: 'T5.8', autore: 'Keynes', titolo: 'John Maynard Keynes: occupazione e stabilità', opera: 'Teoria generale dell’occupazione, dell’interesse e della moneta (1936)',
+      teoria: '[TEORIA: Keynes] Contano la domanda, gli investimenti e l’intervento pubblico: una transizione deve garantire lavoro, reddito e continuità della produzione. Un’erosione troppo rapida rischia una crisi, se il ritiro dal circuito capitalistico supera la capacità delle alternative di assorbire lavoro e produzione.',
+      realta: '[SIMULAZIONE] Nelle simulazioni del progetto, anche con il 3,5% degli italiani organizzato e nel caso peggiore, la spesa che sparisce è lo 0,07% della ricchezza prodotta in un anno, e arriva in decenni. Alla scala di una città il rischio economico non si vede.',
+      diario: 'Il Diario traduce l’avvertimento di Keynes sul piano del gruppo: se crescete troppo in fretta, vi consiglia di consolidare (voce 4.1).' },
+    { id: 'T5.9', autore: 'Hayek', titolo: 'Friedrich Hayek: la conoscenza è sparsa', opera: 'L’uso della conoscenza nella società (1945)',
+      teoria: '[TEORIA: Hayek] Una critica della pianificazione centralizzata: le informazioni di un’economia sono sparse fra milioni di persone, e nessuna autorità può raccoglierle tutte. Il progetto lo usa come interlocutore critico, non come riferimento ideologico.',
+      realta: '[SIMULAZIONE] Nel modello ogni nucleo porta persone per conto suo, con la conoscenza del suo condominio, del suo posto di lavoro, della sua parrocchia.',
+      diario: 'I nuclei autonomi e la loro divisione: nessun centro decide dove cresce la rete.' },
+    { id: 'T5.10', autore: 'Scott', titolo: 'James C. Scott: i limiti del potere centrale', opera: 'Lo sguardo dello Stato (1998)',
+      teoria: '[TEORIA: Scott] I sistemi centralizzati semplificano troppo la realtà e perdono le informazioni e l’adattabilità delle pratiche locali. Per il progetto è una difesa contro il rischio di ricreare il centralismo dentro le forme federate.',
+      realta: '[REALTÀ] Diventare un ente formale porta obblighi (bilanci, registri, assemblee, assicurazioni) che pesano soprattutto sui gruppi piccoli.',
+      diario: 'La federazione con delegati revocabili; e l’avviso, quando nasce l’ente giuridico, che arrivano costi e obblighi.' },
+    { id: 'T5.11', autore: 'Luxemburg', titolo: 'Rosa Luxemburg: la partecipazione', opera: 'Riforma sociale o rivoluzione? (1899); Sciopero di massa, partito e sindacati (1906)',
+      teoria: '[TEORIA: Luxemburg] Il rapporto fra spontaneità e organizzazione: come evitare che un progetto collettivo si separi dalle persone che dovrebbe rappresentare. Si impara facendo.',
+      realta: '[SIMULAZIONE] Nel modello chi aderisce solo a un servizio partecipa meno e se ne va più spesso (15% l’anno).',
+      diario: 'Il cerchio aperto porta gli aderenti nei nuclei; il livello 6 chiede che almeno quattro persone su dieci siano dentro i nuclei (voce 4.3). Lo sciopero della spesa è un’azione di massa con soglia.' },
+    { id: 'T5.12', autore: 'Marx', titolo: 'Karl Marx: il capitale come rapporto', opera: 'Il Capitale (libro primo, 1867); Indirizzo inaugurale dell’Associazione internazionale dei lavoratori (1864)',
+      teoria: '[TEORIA: Marx] Il problema non è la ricchezza di qualcuno, ma un rapporto: chi possiede i mezzi per produrre e chi deve vendere il proprio tempo. Il capitale è denaro che gira per crescere, senza fine; per questo servono istituzioni nuove che sottraggano pezzi di vita a quel giro. Il nuovo cresce dentro il vecchio: nel 1864 Marx salutò le fabbriche cooperative, e avvertì che, se restano piccole e isolate, non fermano i monopoli.',
+      realta: '[REALTÀ: D.Lgs. 228/2001, art. 4] La legge permette agli agricoltori di vendere direttamente i loro prodotti: il GAS compra da chi coltiva, senza intermediari.',
+      diario: 'Comprare da chi produce (livello 1) è il primo pezzo di spesa tolto al giro del capitale. La federazione (livello 4) risponde all’avvertenza di Marx: le alternative vanno collegate, non lasciate sole.' },
+  ] },
+];
+const ENTI = [
+  { cap: '1. Cibo e acquisto collettivo', voci: [
+    { id: 'E1.1', titolo: 'GAS, gruppo di acquisto solidale', cerca: ['gruppo di acquisto solidale'],
+      cosa: 'Un’associazione senza scopo di lucro che acquista beni insieme e li distribuisce ai soli aderenti, senza ricarico, con finalità etiche, di solidarietà sociale e di sostenibilità ambientale.',
+      fa: 'Compra da produttori spesso piccoli e locali e distribuisce agli aderenti. Il primo GAS italiano nasce a Fidenza nel 1994; il Codice del Terzo settore li conta fra le attività di interesse generale.',
+      diario: 'Livello 1: il vostro nucleo compra come un GAS, oppure entra in un GAS che esiste già; prima il produttore, poi la prima distribuzione con il risparmio scritto. Nel cruscotto, la riga «Cibo (GAS)» conta i membri dei nuclei dopo la prima distribuzione.',
+      non: 'Non vende a chi non aderisce e non applica ricarichi.',
+      fonte: 'L. 244/2007, art. 1, commi 266-268; D.Lgs. 117/2017, art. 5, comma 1, lett. w.' },
+    { id: 'E1.2', titolo: 'Produttore locale', cerca: ['vendita diretta azienda agricola', 'mercato contadino'],
+      cosa: 'Un’azienda agricola o artigiana della zona che rifornisce il gruppo.',
+      fa: 'Vende direttamente ai gruppi d’acquisto, come la legge consente agli agricoltori, e a volte partecipa alle distribuzioni.',
+      diario: 'Livello 1, «Il primo produttore». Se chiede un ordine minimo troppo alto, se ne cerca un altro, o ci si unisce a un GAS che esiste già.',
+      non: 'Non è un ente della rete: è un partner con cui si fa un accordo.',
+      fonte: 'D.Lgs. 228/2001, art. 4 (vendita diretta dei prodotti agricoli).' },
+  ] },
+  { cap: '2. Credito e finanza mutualistica', voci: [
+    { id: 'E2.1', titolo: 'Banca Etica', cerca: ['Banca Etica'],
+      cosa: 'Banca Popolare Etica, banca cooperativa nata nel 1999 con sede a Padova, di proprietà di soci, persone e organizzazioni; fra i suoi promotori c’era anche il mondo delle MAG.',
+      fa: 'Raccoglie risparmio e finanzia organizzazioni e progetti con un impatto sociale e ambientale. I soci di un territorio si organizzano in gruppi locali.',
+      diario: 'Una delle scelte del passo «Il conto della rete in una banca cooperativa» (livello 3).',
+      non: 'È una banca nazionale: il risparmio va dove serve in Italia, non resta nel quartiere. La rete non può crearla.',
+      fonte: 'Banca Popolare Etica, statuto e sito; Testo unico bancario.' },
+    { id: 'E2.2', titolo: 'MAG, mutua per l’autogestione', cerca: ['MAG mutua per l’autogestione'],
+      cosa: 'Una cooperativa di finanza mutualistica e solidale. La prima nasce a Verona nel 1978.',
+      fa: 'Raccoglie capitale dai soci e finanzia progetti dei soci, come cooperative, associazioni e piccole imprese, con attenzione all’uso del denaro e alla partecipazione.',
+      diario: 'Livello 3: si può portare il conto in una MAG, se nella vostra regione ne opera una (lo segnate all’inizio, e lo potete cambiare nei dati del gruppo).',
+      non: 'Non nasce da un quartiere: opera solo dove esiste già e solo con i propri soci.',
+      fonte: 'Storia e statuti delle MAG; Testo unico bancario per la disciplina della finanza mutualistica (da verificare per la singola MAG).' },
+    { id: 'E2.3', titolo: 'Prestito accompagnato (microcredito)',
+      cosa: 'Un finanziamento di una banca o di una MAG in cui un’associazione segue la persona prima e dopo. Alcune MAG hanno gruppi di soci sul territorio che raccolgono le richieste e accompagnano chi chiede un prestito.',
+      fa: 'L’associazione prepara la richiesta con la persona e la accompagna; il prestito lo decide e lo concede la banca o la MAG.',
+      diario: 'Il primo aiuto o prestito del livello 3, nella forma del prestito.',
+      non: 'La rete non decide i prestiti e non usa la cassa comune per prestare.',
+      fonte: 'Testo unico bancario, art. 106; regolamenti delle singole MAG e banche (da verificare).' },
+    { id: 'E2.4', titolo: 'BCC, banca di credito cooperativo', cerca: ['banca di credito cooperativo'],
+      cosa: 'Una banca cooperativa locale, a mutualità prevalente.',
+      fa: 'Per legge lavora soprattutto con i propri soci e dentro una zona di competenza territoriale: il risparmio raccolto in zona finanzia famiglie e imprese della zona.',
+      diario: 'Una delle scelte del passo «Il conto della rete in una banca cooperativa» (livello 3). Fra le cose successe nel mese c’è anche «una banca ha fatto offerte mirate ai soci»: una banca può anche essere una rivale.',
+      non: 'Non è un ente della rete e non si fonda dal quartiere: per una banca servono milioni di capitale e l’autorizzazione della vigilanza.',
+      fonte: 'Testo unico bancario, artt. 33-37.' },
+  ] },
+  { cap: '3. Enti giuridici e rappresentanza', voci: [
+    { id: 'E3.1', titolo: 'CSV, centro di servizio per il volontariato', cerca: ['centro di servizio per il volontariato'],
+      cosa: 'Un ente previsto dal Codice del Terzo settore, presente in ogni territorio, che sostiene i volontari degli enti del Terzo settore.',
+      fa: 'Dà consulenza, formazione e informazioni, di solito gratis: per esempio su come scrivere uno statuto, iscriversi al RUNTS, assicurare i volontari.',
+      diario: 'Livello 4: è il primo posto dove chiedere prima di scegliere l’ente giuridico.',
+      non: 'Non decide al posto della rete e non la rappresenta.',
+      fonte: 'D.Lgs. 117/2017, artt. 61-66.' },
+    { id: 'E3.2', titolo: 'APS, associazione di promozione sociale',
+      cosa: 'Un ente del Terzo settore formato da almeno 7 persone (o 3 associazioni dello stesso tipo), che svolge attività di interesse generale per i soci o per altri, soprattutto con il lavoro volontario dei soci.',
+      fa: 'Si iscrive al RUNTS, assicura i volontari, approva il bilancio.',
+      diario: 'La forma più semplice del passo «Un ente giuridico per la rete» (livello 4).',
+      non: 'Senza personalità giuridica, chi agisce per l’associazione risponde anche personalmente dei debiti che contrae.',
+      fonte: 'D.Lgs. 117/2017, artt. 18, 35 e 36; codice civile, art. 38.' },
+    { id: 'E3.3', titolo: 'Società di mutuo soccorso', cerca: ['società di mutuo soccorso'],
+      cosa: 'Un ente senza scopo di lucro che dà ai soci prestazioni di mutualità, come sussidi in caso di malattia e servizi di assistenza. È regolata dalla legge 3818 del 1886.',
+      fa: 'Raccoglie i contributi dei soci e li usa per aiutarli; può iscriversi al RUNTS come ente del Terzo settore.',
+      diario: '[PROGRAMMA: il nucleo può diventare un’associazione o una società di mutuo soccorso] Una delle forme del passo «Un ente giuridico per la rete» (livello 4).',
+      non: 'Può svolgere solo le attività di mutualità previste dalla legge: per gestire un GAS o una comunità energetica servono altri enti.',
+      fonte: 'L. 3818/1886, modificata dal D.L. 179/2012, art. 23; D.Lgs. 117/2017, artt. 42-44.' },
+    { id: 'E3.4', titolo: 'Cooperativa e cooperativa di comunità',
+      cosa: 'Una società a scopo mutualistico. Servono almeno 9 soci, oppure 3 se sono persone fisiche e la cooperativa adotta le regole della srl; ogni quota vale almeno 25 €. La cooperativa di comunità produce servizi per una comunità territoriale: non ha una legge nazionale, ma leggi regionali, per esempio in Puglia.',
+      fa: 'Gestisce attività economiche per conto dei soci, con un’assemblea e un bilancio.',
+      diario: 'Una delle forme del passo «Un ente giuridico per la rete» (livello 4); poi si può aderire a una centrale cooperativa.',
+      non: 'Non è né gratuita né informale: ha costi, bilanci e revisioni periodiche.',
+      fonte: 'Codice civile, artt. 2511, 2522, 2525; leggi regionali sulle cooperative di comunità (Puglia, L.R. 23/2014).' },
+    { id: 'E3.5', titolo: 'Centrali cooperative', cerca: ['Legacoop', 'Confcooperative', 'AGCI'],
+      cosa: 'Le associazioni nazionali che rappresentano il movimento cooperativo, come Legacoop, Confcooperative e AGCI.',
+      fa: 'Rappresentano, assistono e formano le cooperative aderenti e ne fanno la revisione periodica prevista dalla legge; promuovono anche le cooperative di comunità.',
+      diario: 'Livello 4, passo facoltativo: aderire a una centrale, se la rete ha scelto la cooperativa.',
+      non: 'Non sostituiscono gli organi della cooperativa e non decidono per lei.',
+      fonte: 'D.Lgs. 220/2002 (revisione delle cooperative); statuti delle centrali.' },
+  ] },
+  { cap: '4. Energia', voci: [
+    { id: 'E4.1', titolo: 'CER, comunità energetica rinnovabile', cerca: ['comunità energetica rinnovabile'],
+      cosa: 'Un soggetto giuridico autonomo i cui membri (persone, piccole imprese, enti locali, enti del Terzo settore) condividono l’energia di impianti rinnovabili. Il suo scopo principale sono benefici ambientali, economici o sociali, non i profitti.',
+      fa: 'Produce e condivide energia. Sull’energia condivisa fra membri sotto la stessa cabina primaria riceve un incentivo dal GSE per vent’anni.',
+      diario: 'Livello 5: la CER si fa con un condominio, con la parrocchia e le piccole imprese del quartiere o con il Comune. Chi entra nella CER senza entrare in un nucleo si conta fra gli aderenti, alla voce «energia».',
+      non: 'Non può avere come scopo principale il profitto. Non riceve l’incentivo per utenze sotto cabine primarie diverse. Il regime degli incentivi ha scadenze e limiti da verificare al momento.',
+      fonte: 'D.Lgs. 199/2021, art. 31; decreto del Ministero dell’ambiente e della sicurezza energetica 414/2023; regole operative del GSE.' },
+    { id: 'E4.2', titolo: 'GSE, gestore dei servizi energetici',
+      cosa: 'Una società pubblica, controllata dal Ministero dell’economia, che gestisce gli incentivi alle fonti rinnovabili.',
+      fa: 'Riceve le domande delle comunità energetiche, ne verifica i requisiti e paga gli incentivi sull’energia condivisa.',
+      diario: 'Il passo della CER è fatto quando l’impianto funziona e la domanda al GSE è presentata. Se la registrazione ritarda, il passo si allunga: è normale.',
+      non: 'Non è un partner della rete: applica le regole, non le negozia.',
+      fonte: 'D.Lgs. 199/2021; sito del GSE.' },
+    { id: 'E4.3', titolo: 'Fornitore di luce e gas, e cooperative energetiche', cerca: ['cooperativa energia rinnovabile'],
+      cosa: 'Chi vende luce e gas alle famiglie sul mercato libero. Fra i fornitori ci sono anche cooperative di cittadini che comprano o producono energia rinnovabile per i loro soci.',
+      fa: 'Firma i contratti di fornitura; a un gruppo numeroso può offrire condizioni migliori.',
+      diario: 'Livello 5: il contratto collettivo dell’energia, con un patto con soglia. Si sceglie insieme il fornitore, e si cambia tutti insieme solo se si raggiunge la soglia. Chi aderisce senza entrare in un nucleo si conta fra gli aderenti, alla voce «energia».',
+      non: 'La rete non vende energia: la compra insieme. Le offerte vanno confrontate con calma, ognuno per sé: non è un consiglio personale.',
+      fonte: 'ARERA, autorità di regolazione per energia reti e ambiente; il Portale Offerte (ilportaleofferte.it) per confrontare le offerte.' },
+  ] },
+  { cap: '5. Cura e welfare', voci: [
+    { id: 'E5.1', titolo: 'Cooperativa sociale', cerca: ['cooperativa sociale'],
+      cosa: 'Una cooperativa che persegue l’interesse generale della comunità. Il tipo A gestisce servizi socio-sanitari ed educativi; il tipo B inserisce al lavoro persone svantaggiate, che devono essere almeno il 30% dei lavoratori.',
+      fa: 'Gestisce servizi di cura, di educazione e di lavoro; può accordarsi con un’associazione per uno sportello o partecipare alle co-progettazioni del Comune.',
+      diario: 'Livello 5: lo sportello o il servizio di cura, con un accordo; oppure in co-progettazione con il Comune, se c’è un avviso. Chi usa il servizio senza entrare in un nucleo si conta fra gli aderenti, alla voce «sportello o cura».',
+      non: 'La rete non la crea: è un partner che esiste già.',
+      fonte: 'L. 381/1991; D.Lgs. 117/2017, art. 55.' },
+  ] },
+  { cap: '6. Istituzioni e luoghi', voci: [
+    { id: 'E6.1', titolo: 'Comune',
+      cosa: 'L’ente locale che governa il territorio.',
+      fa: 'Concede spazi, pubblica avvisi, firma patti di collaborazione con i cittadini e co-progetta servizi con il Terzo settore. Molti Comuni hanno un regolamento sui beni comuni; il primo è stato quello di Bologna, nel 2014.',
+      diario: 'Il patto di collaborazione (livello 6), la co-progettazione dello sportello se c’è un avviso, la CER con il Comune.',
+      non: 'La rete non lo controlla: la volontà politica cambia con le elezioni.',
+      fonte: 'Costituzione, art. 118, comma 4; D.Lgs. 117/2017, art. 55; regolamenti comunali sui beni comuni.' },
+    { id: 'E6.2', titolo: 'Parrocchia, circolo, biblioteca', cerca: ['biblioteca comunale', 'circolo culturale'],
+      cosa: 'I luoghi d’incontro del quartiere.',
+      fa: 'Prestano sale per incontri e feste, e danno al gruppo una faccia conosciuta nel quartiere.',
+      diario: 'La festa della terra libera (dal livello 2) e la CER «di quartiere», con la parrocchia e le piccole imprese (livello 5).',
+      non: 'Non sono enti della rete e non sono sempre disponibili.',
+      fonte: '[PROGRAMMA] Prassi dei gruppi di quartiere.' },
+  ] },
+  { cap: '7. Fondazioni', voci: [
+    { id: 'E7.1', titolo: 'Fondazione di comunità', cerca: ['fondazione di comunità'],
+      cosa: 'Una fondazione che raccoglie e investe risorse per il proprio territorio. In Italia sono nate per lo più con il sostegno delle fondazioni di origine bancaria, dalla fine degli anni Novanta.',
+      fa: 'Finanzia progetti locali, li cofinanzia, dà continuità e legittimazione.',
+      diario: 'Livello 6: collaborare con una fondazione di comunità che esiste già, oppure costituirne una con almeno 30.000 € di patrimonio.',
+      non: 'Non si costituisce senza patrimonio: per la personalità giuridica come ente del Terzo settore servono almeno 30.000 €.',
+      fonte: 'D.Lgs. 117/2017, art. 22; codice civile, artt. 14 e seguenti.' },
+  ] },
+];
+const AUTORI = {}; TEORIA.forEach(c => c.voci.forEach(v => { if (v.autore) AUTORI[v.id] = v.autore; }));
+
+/* ---------- lo stato del diario ---------- */
+const aderentiD = b => b.energia + b.cura + b.credito;
+const personeD = b => b.membri + aderentiD(b);
+function dataMese(x, m) { const [a, mm] = x.inizio.split('-').map(Number), t = (mm - 1) + (m - 1); return `${MESI[t % 12]} ${a + Math.floor(t / 12)}`; }
+const meseCalendario = (x, m) => ((+x.inizio.split('-')[1] - 1) + (m - 1)) % 12 + 1;
+const durata = n => { const a = Math.floor(n / 12), r = n % 12; return [a ? `${a} ${a === 1 ? 'anno' : 'anni'}` : '', r ? `${r} ${r === 1 ? 'mese' : 'mesi'}` : ''].filter(Boolean).join(' e ') || 'meno di un mese'; };
+function abbandoni12D(x, conBozza) {
+  const p = conBozza ? [...x.persi, x.b.usciti] : x.persi, b = conBozza ? [...x.base, x.personeInizio] : x.base;
+  const pp = p.slice(-12), bb = b.slice(-12); if (!bb.length) return 0;
+  return pp.reduce((a, v) => a + v, 0) / Math.max(1, bb.reduce((a, v) => a + v, 0) / bb.length);
+}
+function bozza(n) {
+  return Object.assign({ membri: 0, nuclei: 1, energia: 0, cura: 0, credito: 0, facilitatori: 0, cassa: 0, cassaComune: 0, costiFissi: 10 }, n,
+    { usciti: 0, entrate: 0, uscite: 0, az: { incontro: false, porta: false, rendiconto: false, bollettino: false, festa: 0, facilitatore: false, gemmazione: false, cerchio: false, campagna: false },
+      eventi: [], correzione: 0, nota: '', fattiMese: [], scelte: {} });
+}
+function nuovoDiario(o) {
+  const b = bozza({ membri: o.membri, nuclei: o.nuclei, cassa: o.cassa, cassaComune: o.cassaComune });
+  return { tipo: TIPO, v: VERS, creato: new Date().toISOString().slice(0, 10), nome: o.nome, citta: o.citta, abitanti: o.abitanti, mag: o.mag, inizio: o.inizio,
+    m: 1, livello: 1, livelloMese: { 1: 0 }, fiducia: 4, fatti: {}, avviati: {}, bollettini: 0, gemmazioni: 0, ultimoRendiconto: 0,
+    festaRiuscita: false, ultimaFestaRiuscita: -99, scuola: false, personale: false, avviso: -1,
+    personeInizio: personeD(b), persi: [], base: [], storia: [], registro: [], precedente: null, b };
+}
+const validoD = o => !!(o && o.tipo === TIPO && o.v === VERS && o.b && o.b.az && Array.isArray(o.storia) && Array.isArray(o.registro)
+  && typeof o.inizio === 'string' && /^\d{4}-\d{2}$/.test(o.inizio) && Number.isFinite(o.m) && o.m >= 1 && Number.isFinite(o.abitanti));
+function salvaDiario() { try { localStorage.setItem(CHIAVE, JSON.stringify(dia)); } catch (e) { /* senza memoria del browser resta lo scaricamento */ } }
+function leggiDiario() { try { const o = JSON.parse(localStorage.getItem(CHIAVE)); return validoD(o) ? o : null; } catch (e) { return null; } }
+const notaD = (x, testo, fonte) => { x.registro.push({ m: x.m, testo, fonte: fonte || '' }); if (x.registro.length > 800) x.registro.splice(0, x.registro.length - 800); };
+
+/* ---------- la fiducia: le regole del modello, applicate a ciò che è successo davvero ---------- */
+function previsione(x) {
+  const b = x.b, voci = [], add = (t, v) => voci.push({ t, v });
+  let f = x.fiducia;
+  const dovuto = x.m - x.ultimoRendiconto >= 6;
+  if (b.az.rendiconto) { if (dovuto) { f++; add('rendiconto', 1); } }
+  else if (dovuto) { f--; add('rendiconto saltato', -1); }
+  if (b.az.festa >= 15) {
+    if (!x.festaRiuscita) { f++; add('prima festa riuscita', 1); }
+    else if (x.m - x.ultimaFestaRiuscita >= 12) { f++; add('festa dell’anno', 1); }
+  }
+  for (const id of b.fattiMese) {
+    const pr = PASSI[id]; if (!pr) continue;
+    if (pr.traguardo) { f++; add(pr.breve, 1); }
+    if (id === 'cer' && String(x.fatti.cer) === 'comune') { f++; add('comunità energetica con il Comune', 1); }
+    if (id === 'cura' && String(x.fatti.cura) === 'pubblico') { f++; add('sportello in co-progettazione', 1); }
+    if (id === 'sciopero') { f++; add('sciopero della spesa riuscito', 1); }
+  }
+  for (const id of b.eventi) { const e = EVENTI_D.find(y => y.id === id); if (e && e.fid && !(e.req && e.req(x))) { f += e.fid; add(e.breve, e.fid); } }
+  if (b.correzione) { f += b.correzione; add('vostra correzione', b.correzione); }
+  return { fiducia: Math.max(0, Math.min(10, f)), voci };
+}
+
+/* ---------- i livelli: le condizioni, sui numeri del mese aperto ---------- */
+function vista(x) {
+  const b = x.b;
+  return { m: x.m, fiducia: previsione(x).fiducia, fatti: x.fatti, N: personeD(b), membri: b.membri, nuclei: b.nuclei, cassaComune: b.cassaComune,
+    bollettini: x.bollettini + (b.az.bollettino ? 1 : 0), gemmazioni: x.gemmazioni + (b.az.gemmazione ? 1 : 0),
+    festa: x.festaRiuscita || b.az.festa >= 15, abbandoni: abbandoni12D(x, true), abitanti: x.abitanti };
+}
+function condD(v, L) {
+  const f = v.fatti, S = l => sogliaD(v.abitanti, l), c = (testo, ok, aiuto, rif, passo) => ({ testo, ok: !!ok, aiuto, rif, passo });
+  const fid = n => c(`Fiducia almeno ${n}`, v.fiducia >= n, 'La fiducia sale con le prove che tutti possono verificare: traguardi raggiunti, rendiconti, feste riuscite, critiche che ricevono risposta.', ['T4.2']);
+  switch (L) {
+    case 1: return [
+      c('Cassa comune aperta', f.cassa, 'Un piccolo versamento al mese, conti visibili a tutti, doppia firma per i pagamenti.', ['T2.3'], 'cassa'),
+      c('Il primo produttore, o un GAS che c’è già', f.produttore, 'Un’azienda agricola della zona disposta a rifornire il gruppo, oppure un GAS della vostra città.', ['E1.2'], 'produttore'),
+      c('La prima distribuzione, con il risparmio scritto', f.distribuzione, 'Il primo ordine insieme, e il confronto con gli scontrini del supermercato.', ['T2.1'], 'distribuzione'),
+      c('Almeno 3 mesi di diario', v.m >= 3, 'Il primo livello chiede almeno tre mesi: il tempo di conoscersi.'), fid(3)];
+    case 2: return [
+      c('Almeno 3 nuclei', v.nuclei >= 3, 'I nuclei nuovi nascono dividendo quelli cresciuti, o con un facilitatore in un altro quartiere.', ['T4.4']),
+      c('Almeno un nucleo nato dalla divisione di un altro', v.gemmazioni >= 1, 'Quando un nucleo supera le 24 persone, dividetelo in due: serve un facilitatore.', ['T4.4']),
+      c('Almeno 40 persone', v.N >= 40, 'Porta a porta, incontri di condominio, il passaparola di chi è già dentro.'),
+      c('Una festa con almeno 15 persone', v.festa, 'La festa della terra libera, in una sala gratuita: una parrocchia, un circolo, una biblioteca.', ['E6.2']),
+      c('3 numeri del bollettino', v.bollettini >= 3, 'Un foglio al mese: che cosa avete fatto, quanto avete risparmiato, che cosa viene dopo.', ['T5.7']), fid(5)];
+    case 3: return [
+      c(`Almeno ${num(S(3))} persone`, v.N >= S(3), 'La crescita viene dai nuclei che portano persone e si dividono: curate i facilitatori.', ['T4.4']),
+      c('Cassa comune di almeno 1.500 €', v.cassaComune >= 1500, 'Una campagna per la cassa comune, ogni tanto, aiuta ad arrivarci.', ['T2.3']),
+      c('Il conto della rete in una banca cooperativa', f.conto, 'Una banca di credito cooperativo, Banca Etica o, dove opera, una MAG.', ['E2.4'], 'conto'),
+      c('Il primo aiuto, o il primo prestito accompagnato', f.aiuto, 'Un aiuto dalla cassa comune, oppure un prestito di una banca o di una MAG che la rete accompagna: la cassa comune non presta.', ['T2.3'], 'aiuto'), fid(6)];
+    case 4: return [
+      c(`Almeno ${num(S(4))} persone`, v.N >= S(4), 'Una rete cittadina nasce da molti nuclei piccoli, non da uno grande.', ['T4.4']),
+      c('La federazione cittadina dei nuclei', f.federazione, 'I nuclei della città si coordinano con delegati revocabili.', ['T1.2'], 'federazione'),
+      c('Un ente giuridico', f.forma, 'Un’associazione di promozione sociale, una società di mutuo soccorso o una cooperativa. Prima di scegliere, chiedete a chi lo fa di mestiere.', ['E3.1'], 'forma'), fid(7)];
+    case 5: return [
+      c(`Almeno ${num(S(5))} persone`, v.N >= S(5), 'In questa fase crescono anche gli aderenti ai servizi: portateli dentro i nuclei.', ['T4.3']),
+      c('La comunità energetica attiva', f.cer, 'Con un condominio, con la parrocchia e le imprese del quartiere o con il Comune.', ['E4.1'], 'cer'),
+      c('Il contratto collettivo dell’energia: patto con soglia riuscito', f.patto, '«Lo faccio se lo fanno almeno in tanti»: se la soglia non si raggiunge, nessuno ci rimette.', ['T5.1'], 'patto'),
+      c('Uno sportello o un servizio di cura', f.cura, 'Un accordo con una cooperativa sociale, o la co-progettazione se il Comune apre un avviso.', ['T3.2'], 'cura'), fid(8)];
+    case 6: return [
+      c(`Almeno ${num(S(6))} persone`, v.N >= S(6), 'È il 2% degli abitanti: la soglia del riconoscimento.', ['T1.3']),
+      c('Il patto di collaborazione con il Comune', f.comune, 'Un patto per i beni comuni, dopo la federazione.', ['E6.1'], 'comune'),
+      c('Una fondazione per la rete', f.fondazione, 'Collaborare con una fondazione di comunità che esiste già, o costituirne una con un patrimonio.', ['E7.1'], 'fondazione'), fid(8),
+      c('Abbandoni non oltre il 12% negli ultimi 12 mesi', v.abbandoni <= .12, 'Chi entra deve trovare un posto: accoglienza, ruoli che girano, un nucleo vicino.', ['T4.3']),
+      c('Almeno 4 persone su 10 dentro i nuclei', v.N && v.membri / v.N >= .4, 'Il cerchio aperto porta dentro i nuclei chi usa solo un servizio.', ['T4.3'])];
+    default: return [];
+  }
+}
+
+/* ---------- gli enti nei passi ---------- */
+function sceltaDi(x, id) {
+  const pr = PASSI[id];
+  if (x.fatti[id] && x.fatti[id] !== true && !pr.ripetibile) return String(x.fatti[id]);
+  if (x.avviati[id]) return x.avviati[id].scelta;
+  return x.b.scelte[id] || (pr.scelte ? pr.scelte[0].id : null);
+}
+function sceltaObj(x, id) { const pr = PASSI[id], sc = sceltaDi(x, id); return pr.scelte && sc != null ? pr.scelte.find(y => y.id === String(sc)) || null : null; }
+function enteDi(x, id) { const s = sceltaObj(x, id); return (s && s.ente) || PASSI[id].ente; }
+function badge(k) {
+  const A = AGGANCI[k]; if (!A) return '';
+  return `<button class="ente ${A.k}" data-voce="${A.voce}" title="${esc(A.nome)}: apri la scheda">${esc(A.sigla)}</button>`;
+}
+const gm = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(q).replace(/’/g, '\''));
+function cercaD(termini) {
+  if (!termini || !termini.length) return '';
+  const dove = dia && dia.citta ? ' ' + dia.citta : ' vicino a me';
+  return `<div class="cerca"><span class="nota">Cerca ${dia && dia.citta ? 'a ' + esc(dia.citta) : 'vicino a voi'}:</span>${termini.map(t => `<a href="${esc(gm(t + dove))}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>`;
+}
+const appLink = n => `<a class="app" href="./#a${n}" target="_blank" rel="noopener" title="Apri l’azione A${n} nell’app Terra Libera">App: A${n} ↗</a>`;
+const pattiLink = () => '<a class="app" href="./#patti" target="_blank" rel="noopener" title="Lo strumento dei patti con soglia nell’app Terra Libera">App: patti con soglia ↗</a>';
+
+/* ---------- i passi: si avviano e si segnano come fatti quando nella realtà lo sono ---------- */
+function suggerimentiPr(id, x) {
+  const pr = PASSI[id], v = vista(x), out = [], sc = sceltaDi(x, id);
+  if (pr.liv > x.livello) out.push(`Nella strada viene al livello ${pr.liv}. Se lo avete già fatto, segnatelo.`);
+  if (pr.req && !x.fatti[pr.req]) out.push(`Prima serve il passo «${PASSI[pr.req].nome}».`);
+  if (pr.fid && v.fiducia < pr.fid) out.push(`Fiducia sotto ${pr.fid}: nelle simulazioni, con così poca fiducia, i passi con le istituzioni si bloccano. Prima rendiconti, feste, risposte alle critiche.`);
+  if (id === 'federazione' && x.b.nuclei < 12) out.push('Nelle simulazioni la federazione nasce quando i nuclei sono almeno una dozzina.');
+  if (id === 'centrale' && x.fatti.forma === 'aps') out.push('Per un’associazione di promozione sociale il riferimento è piuttosto il centro di servizio per il volontariato.');
+  if (id === 'aiuto' && sc === 'aiuto' && x.b.cassaComune < 300) out.push('Un aiuto chiede che la cassa comune abbia i soldi; altrimenti, un prestito accompagnato.');
+  if (id === 'conto' && sc === 'mag' && !x.mag) out.push('Avete segnato che nella vostra regione non opera una MAG: si può cambiare nei dati del gruppo.');
+  if (id === 'cer' && sc === 'comune' && v.fiducia < 6) out.push('La comunità energetica con il Comune, nelle simulazioni, chiede fiducia 6.');
+  if (id === 'cura' && sc === 'pubblico' && x.avviso < x.m) out.push('La co-progettazione chiede un avviso pubblico aperto del Comune; l’accordo con una cooperativa sociale no.');
+  return out;
+}
+function cartaPasso(id, x) {
+  const pr = PASSI[id], st = x.avviati[id], b = x.b, nuovo = b.fattiMese.includes(id), fatto = pr.ripetibile ? nuovo : !!x.fatti[id];
+  const s = sceltaObj(x, id), k = (s && s.ente) || pr.ente, A = AGGANCI[k], con = s && s.con;
+  const stato = fatto ? `<span class="st ok">fatto${nuovo ? ' questo mese' : ''}</span>` : st ? `<span class="st av">avviato · ${esc(dataMese(x, st.mese))}</span>` : `<span class="st">${pr.liv > x.livello ? 'più avanti' : 'da fare'}</span>`;
+  const sc = sceltaDi(x, id);
+  const sel = pr.scelte && !fatto && !(pr.soglia && st) ? `<label class="nota scelta">Quale: <select data-scelta="${id}">${pr.scelte.map(y => `<option value="${esc(y.id)}" ${String(sc) === y.id ? 'selected' : ''}>${esc(y.nome)}</option>`).join('')}</select></label>` : '';
+  let corpo = '';
+  if (fatto) corpo = (s ? `<p class="passo-fatto">${esc(s.nome)}</p>` : '') + (nuovo ? `<button class="vai" data-pd="annullaFatto" data-id="${id}">Annulla: non è ancora fatto</button>` : '');
+  else if (pr.soglia) {
+    corpo = !st ? sel + `<button class="vai" data-pd="avvia" data-id="${id}">Abbiamo lanciato il patto</button><button class="vai" data-pd="fatto" data-id="${id}">È già fatto</button>`
+      : `<p class="nota" style="margin:4px 0">Soglia: <b>${num(st.sogliaN)}</b> adesioni (il ${esc(st.scelta)}% delle persone). Adesioni raccolte: <input type="number" min="0" step="1" inputmode="numeric" class="piccolo" data-adesioni="${id}" value="${st.adesioni || 0}" aria-label="Adesioni raccolte"></p>
+        <button class="vai" data-pd="sogliaOk" data-id="${id}">Soglia raggiunta: si parte tutti insieme</button><button class="vai" data-pd="sogliaNo" data-id="${id}">Soglia non raggiunta: nessuno ci rimette</button>`;
+  } else if (!st) corpo = sel + `<button class="vai" data-pd="avvia" data-id="${id}">L’abbiamo avviato</button><button class="vai" data-pd="fatto" data-id="${id}">È già fatto</button>`;
+  else corpo = sel + `<button class="vai" data-pd="fatto" data-id="${id}">Fatto</button><button class="vai" data-pd="riprova" data-id="${id}">Non è andato: riproviamo</button><button class="vai" data-pd="annulla" data-id="${id}">Annulla</button>`;
+  const spiega = fatto ? '' : `<p class="passo-cosa">${esc(pr.fare)}</p><p class="passo-fatto"><b>È fatto</b> ${esc(pr.fatto)}</p>${pr.sim ? `<p class="sim"><b>Dalle simulazioni.</b> ${esc(pr.sim)}</p>` : ''}`;
+  const hint = fatto ? [] : suggerimentiPr(id, x);
+  const link = (pr.app ? appLink(pr.app) : '') + (pr.patti ? pattiLink() : '');
+  return `<div class="az" id="p-${id}"><div class="aggancio">${badge(k)}<b>${esc(A.nome)}</b></div>${con ? `<p class="passo-fatto">Insieme a ${esc(con)}.</p>` : ''}
+    <div class="az-t">${esc(pr.nome)} ${stato}</div>${spiega}${hint.map(t => `<span class="motivo">${esc(t)}</span>`).join('')}${corpo}
+    ${fatto ? '' : cercaD(AGGANCI[k].cerca)}<div class="az-m">${pr.leggi ? `<span class="fonte">${esc(pr.leggi)}</span>` : ''}${link}${btnRif(pr.rif)}</div></div>`;
+}
+function azionePasso(cosa, id) {
+  const x = dia, pr = PASSI[id], b = x.b; if (!pr) return;
+  const s = () => sceltaDi(x, id), nomeS = sc => { const y = pr.scelte && pr.scelte.find(z => z.id === String(sc)); return y ? ' — ' + y.nome : ''; };
+  switch (cosa) {
+    case 'avvia': {
+      const sc = s(), st = { mese: x.m, scelta: sc };
+      if (pr.soglia) { st.sogliaN = Math.max(1, Math.ceil(+sc / 100 * personeD(b))); st.adesioni = 0; }
+      x.avviati[id] = st; notaD(x, `Avviato: ${pr.nome}${nomeS(sc)}.`, AGGANCI[enteDi(x, id)].sigla); break;
+    }
+    case 'fatto': {
+      const sc = s(); x.fatti[id] = sc || true; delete x.avviati[id]; if (!b.fattiMese.includes(id)) b.fattiMese.push(id);
+      notaD(x, `Fatto: ${pr.nome}${nomeS(sc)}.`, AGGANCI[enteDi(x, id)].sigla);
+      if (id === 'forma') avviso('Con l’ente giuridico arrivano costi fissi: commercialista, conto, assicurazione dei volontari (nelle simulazioni circa 150 € al mese). Aggiornate i costi fissi nei numeri del mese.');
+      break;
+    }
+    case 'riprova': notaD(x, `${pr.nome}: non è andato. Si riprova.`); avviso('Segnato nel registro: il passo resta avviato.'); break;
+    case 'annulla': delete x.avviati[id]; notaD(x, `${pr.nome}: annullato.`); break;
+    case 'annullaFatto': if (!pr.ripetibile) delete x.fatti[id]; b.fattiMese = b.fattiMese.filter(y => y !== id); notaD(x, `${pr.nome}: tolto dai fatti.`); break;
+    case 'sogliaOk': {
+      const st = x.avviati[id]; if (!st) return; x.fatti[id] = st.scelta; delete x.avviati[id]; if (!b.fattiMese.includes(id)) b.fattiMese.push(id);
+      notaD(x, `${pr.nome}: ${num(st.adesioni || 0)} adesioni su ${num(st.sogliaN)}. Si parte tutti insieme.`, AGGANCI[pr.ente].sigla); break;
+    }
+    case 'sogliaNo': {
+      const st = x.avviati[id]; if (!st) return; delete x.avviati[id];
+      notaD(x, `${pr.nome}: ${num(st.adesioni || 0)} adesioni su ${num(st.sogliaN)}. Soglia non raggiunta: nessuno ci rimette. Si può rilanciare.`, AGGANCI[pr.ente].sigla); break;
+    }
+    default: return;
+  }
+  aggiornaD();
+}
+
+/* ---------- le schermate del diario ---------- */
+function barraD(x) {
+  const L = Math.min(x.livello, 6), b = x.b, N = personeD(b), pv = previsione(x);
+  const liv = x.livello > 6 ? 'Strada completata' : `L${L} · ${LIVELLI[L].nome}`, fase = x.livello <= 4 ? 'fase 1, Seme' : 'fase 2, Rete';
+  return `<div class="stato">
+    ${x.nome || x.citta ? `<span class="chip">${x.nome ? `<b>${esc(x.nome)}</b>` : ''}${x.nome && x.citta ? ' · ' : ''}${esc(x.citta || '')}</span>` : ''}
+    <span class="chip"><b>${esc(cap(dataMese(x, x.m)))}</b> · mese ${x.m} del diario</span>
+    <span class="chip"><b>${esc(liv)}</b> · ${fase}</span>
+    <span class="chip" title="membri dei nuclei e aderenti ai servizi">Persone <b>${num(N)}</b> · nuclei ${b.nuclei} · aderenti ${num(aderentiD(b))}</span>
+    <span class="chip" title="da 0 a 10: la stima del Diario, con le regole delle simulazioni">Fiducia <b>${x.fiducia}</b>${pv.fiducia !== x.fiducia ? ` → ${pv.fiducia}` : ''} <span class="fid"><b style="width:${pv.fiducia * 10}%"></b></span></span>
+    <span class="chip">Cassa <b>${euro(b.cassa)}</b></span><span class="chip">Cassa comune <b>${euro(b.cassaComune)}</b></span>
+    <button class="primario" id="chiudiD">Chiudi il mese →</button></div>`;
+}
+function avvisiD(x) {
+  const a = [], b = x.b, N = personeD(b), pv = previsione(x), st = x.storia;
+  if (x.m - x.ultimoRendiconto >= 6 && !b.az.rendiconto) a.push(['Questo mese tocca il rendiconto semestrale: se salta, la fiducia scende di 1.', ['T4.2']]);
+  if (pv.fiducia < 4) a.push(['Fiducia sotto 4: nelle simulazioni, con così poca fiducia, i passi con le istituzioni si bloccano e le persone se ne vanno di più. Prima di tutto: il rendiconto, le risposte alle critiche, una festa.', ['T4.2']]);
+  if (b.cassa < 0) a.push('La cassa è sotto zero: rivedete subito spese e quote. Nelle simulazioni, tre mesi di fila sotto zero sciolgono la rete.');
+  else if (st.length && b.cassa < 3 * b.costiFissi) a.push(`La cassa è sotto la riserva di tre mesi di costi fissi (${euro(3 * b.costiFissi)}): rimandate le spese che non sono necessarie.`);
+  const media = b.nuclei ? b.membri / b.nuclei : 0;
+  if (media > 24) a.push([`In media i vostri nuclei hanno ${num(media)} persone: sopra le 24 conviene dividerli${b.facilitatori ? '' : ', e per dividerli serve un facilitatore'}.`, ['T4.4']]);
+  if (N && aderentiD(b) && b.membri / N < .4) a.push(['Meno di quattro persone su dieci sono dentro un nucleo: è il «guscio vuoto». Il cerchio aperto aiuta a portare gli aderenti nei nuclei.', ['T4.3']]);
+  if (st.length >= 2 && !st[st.length - 1].incontro && !st[st.length - 2].incontro) a.push(['Da due mesi il Diario non registra gli incontri dei nuclei. Il nucleo vive se si incontra: anche un’ora, anche in pochi.', ['T4.2']]);
+  if (st.length >= 4 && st[st.length - 1].persone > 50) {
+    const g = k => (st[k].persone - st[k - 1].persone) / Math.max(1, st[k - 1].persone);
+    if ([1, 2, 3].every(i => g(st.length - i) > .08)) a.push(['La rete cresce più dell’8% al mese da tre mesi. Nelle simulazioni, a questo punto, una rete curata si ferma un mese a consolidare: niente porta a porta, cura di chi è appena arrivato.', ['T4.1', 'T5.8']]);
+  }
+  return a.map(z => { const [t, r] = Array.isArray(z) ? z : [z, null]; return `<div class="avviso-c">${esc(t)} ${r ? btnRif(r) : ''}</div>`; }).join('');
+}
+function stradaD(x) {
+  return `<ol class="strada">${[1, 2, 3, 4, 5, 6].map(L => {
+    const st = x.livello > L ? 'fatto' : x.livello === L ? 'ora' : '';
+    const n = CURATA.livelli[L], quando = st === 'fatto' ? `completato a ${esc(dataMese(x, x.livelloMese[L + 1]))}` : `rete curata: di solito al ${n}° mese${n >= 12 ? ` (${durata(n)})` : ''}`;
+    return `<li class="${st}"><span class="n">${st === 'fatto' ? '✓' : L}</span><div><b>${esc(LIVELLI[L].nome)}</b> <span class="nota">· ${quando}</span><br><span class="nota">${esc(LIVELLI[L].meta)}</span>
+      <div class="aggancio">${LIVELLI[L].agganci.map(k => `<span class="ag">${badge(k)}<span class="nota">${esc(AGGANCI[k].nome)}</span></span>`).join('')}</div></div></li>`;
+  }).join('')}</ol>`;
+}
+function sezLivello(x) {
+  const L = Math.min(x.livello, 6), v = vista(x);
+  const mini = `<div class="mini" aria-label="I sei livelli">${[1, 2, 3, 4, 5, 6].map(l => `<span class="${x.livello > l ? 'fatto' : x.livello === l ? 'ora' : ''}" title="Livello ${l}: ${esc(LIVELLI[l].nome)}">${x.livello > l ? '✓' : l}</span>`).join('')}</div>`;
+  let h = '<div class="card">';
+  if (x.livello > 6) h += `<h2 class="disp">Strada completata</h2>${mini}<p>Avete completato i sei livelli. Il Diario continua: misurare e raccontare restano il lavoro di ogni mese.</p>`;
+  else {
+    const cond = condD(v, L), ok = cond.filter(c => c.ok).length, n = CURATA.livelli[L];
+    h += `<h2 class="disp">Livello ${L} · ${esc(LIVELLI[L].nome)}</h2>${mini}<p style="margin:6px 0">${esc(LIVELLI[L].meta)}</p>
+      <div class="aggancio"><span class="nota">Vi agganciate a:</span>${LIVELLI[L].agganci.map(k => `<span class="ag">${badge(k)}<span class="nota">${esc(AGGANCI[k].nome)}</span></span>`).join('')}</div>
+      <h3 class="sotto">Per completarlo (fatte ${ok} su ${cond.length}) ${btnRif(['T1.3', 'T5.2'])}</h3>
+      <ul class="cond">${cond.map(c => `<li class="${c.ok ? 'ok' : 'no'}">${c.passo ? badge(enteDi(x, c.passo)) + ' ' : ''}${esc(c.testo)}${c.ok ? '' : `<span class="motivo">${esc(c.aiuto)} ${c.rif ? btnRif(c.rif) : ''}</span>`}</li>`).join('')}</ul>
+      <p class="nota">Nelle simulazioni una rete curata completa questo livello, di solito, al ${n}° mese${n >= 12 ? ` (dopo ${durata(n)})` : ''}, in una città di 250.000 abitanti. È un termine di paragone, non una scadenza ${btnRif(['T2.4'])}</p>`;
+  }
+  return h + `<details><summary>La strada completa: i sei livelli e gli enti</summary>${stradaD(x)}</details></div>`;
+}
+function sezAzioni(x) {
+  const b = x.b, cal = CALENDARIO[meseCalendario(x, x.m)];
+  const ritmo = 3 + Math.min(5, Math.floor(b.nuclei / 5)) + (x.personale ? 2 : 0);
+  const az = AZIONI_D.filter(a => !a.liv || x.livello >= a.liv), st = STATI_D.filter(s => x.livello >= s.liv);
+  return `<div class="card"><h2 class="disp">Questo mese: ${esc(dataMese(x, x.m))}</h2>
+    ${cal ? `<p class="calendario"><b>Nel calendario del programma.</b> ${esc(cal)} <a href="./#calendario" target="_blank" rel="noopener">Il calendario ↗</a></p>` : ''}
+    <p class="nota">Segnate quello che avete fatto davvero. Meglio poche cose, fatte bene: nelle simulazioni una rete come la vostra ne regge circa ${ritmo} al mese.</p>`
+    + az.map(a => {
+      const r = a.req && a.req(x), aiuto = a.aiuto(x);
+      const ctl = a.numero ? `<input type="number" min="0" step="1" inputmode="numeric" class="piccolo" data-azd="${a.id}" value="${b.az[a.id] || 0}" aria-label="${esc(a.testo)}">`
+        : `<input type="checkbox" data-azd="${a.id}" ${b.az[a.id] ? 'checked' : ''} ${r ? 'disabled' : ''} aria-label="${esc(a.testo)}">`;
+      return `<label class="spunta">${a.numero ? '' : ctl}<span><span class="az-t">${a.ente ? badge(a.ente) + ' ' : ''}${esc(a.testo)} ${a.numero ? ctl : ''}</span><span class="motivo">${esc(r || aiuto)} ${a.app ? appLink(a.app) : ''} ${btnRif(a.rif)}</span></span></label>`;
+    }).join('')
+    + st.map(s => `<label class="spunta"><input type="checkbox" data-stato="${s.id}" ${x[s.id] ? 'checked' : ''} aria-label="${esc(s.testo)}"><span><span class="az-t">${esc(s.testo)}</span><span class="motivo">${esc(s.aiuto)} ${btnRif(s.rif)}</span></span></label>`).join('')
+    + '</div>';
+}
+function sezPassi(x) {
+  const L = Math.min(x.livello, 6), b = x.b;
+  const ora = ORDINE.filter(id => { const pr = PASSI[id]; if (pr.liv > L) return false; return pr.ripetibile || !x.fatti[id] || b.fattiMese.includes(id); });
+  const fatti = ORDINE.filter(id => x.fatti[id] && !PASSI[id].ripetibile && !b.fattiMese.includes(id));
+  const dopo = ORDINE.filter(id => PASSI[id].liv > L && !x.fatti[id]);
+  return `<div class="card"><h2 class="disp">I passi</h2><p class="nota">Ogni passo dice a quale ente vi agganciate: toccate l’etichetta colorata per sapere che cos’è. Segnate «avviato» quando il passo comincia davvero e «fatto» quando lo è: il Diario non tira a indovinare, decide la realtà.</p>`
+    + (ora.length ? ora.map(id => cartaPasso(id, x)).join('') : '<p class="nota">Nessun passo da fare a questo livello: guardate le condizioni del livello.</p>')
+    + (fatti.length ? `<p class="nota" style="margin:10px 0 4px">Già fatti:</p><p class="fatti">${fatti.map(id => `<span class="chip">${badge(enteDi(x, id))} ${esc(PASSI[id].nome)}</span>`).join('')}</p>` : '')
+    + (dopo.length ? `<details><summary>Più avanti nella strada (${dopo.length})</summary>${dopo.map(id => cartaPasso(id, x)).join('')}</details>` : '')
+    + `<details><summary>Che cosa non si può fare (${IMPOSSIBILI.length})</summary>${IMPOSSIBILI.map(y => `<div class="az"><div class="az-t">${esc(y.nome)}</div><span class="motivo">${esc(y.perche)}</span><div class="az-m"><span class="fonte">${esc(y.fonte)}</span>${btnRif(y.rif)}</div></div>`).join('')}</details></div>`;
+}
+function campoD(k, etichetta, val) {
+  return `<label>${esc(etichetta)}<input type="number" step="1" inputmode="numeric" ${k === 'cassa' ? '' : 'min="0"'} data-campo="${k}" value="${val}"></label>`;
+}
+function anteprima(x) {
+  const pv = previsione(x), N = personeD(x.b);
+  let h = `<b>Alla chiusura del mese</b><br>Persone: ${num(x.personeInizio)} → ${num(N)} · fiducia ${x.fiducia} → ${pv.fiducia}`;
+  if (pv.voci.length) h += ` <span class="nota">(${pv.voci.map(z => `${esc(z.t)} <span class="${z.v > 0 ? 'piu' : z.v < 0 ? 'meno' : ''}">${segno(z.v)}</span>`).join(', ')})</span>`;
+  if (x.livello <= 6) {
+    const manca = condD(vista(x), x.livello).filter(c => !c.ok).length;
+    h += manca ? `<br>Livello ${x.livello}: ${manca === 1 ? 'manca una condizione' : `mancano ${manca} condizioni`}.` : `<br><b>Con questi numeri si completa il livello ${x.livello}.</b>`;
+  }
+  return h;
+}
+function registroD(x) {
+  let h = '';
+  for (const m of [x.m, x.m - 1]) {
+    const r = x.registro.filter(y => y.m === m); if (!r.length) continue;
+    h += `<h4>${m === x.m ? 'Questo mese' : esc(cap(dataMese(x, m)))}</h4>` + r.slice().reverse().map(y => `<p>${esc(y.testo)}${y.fonte ? ` <span class="fonte">${esc(y.fonte)}</span>` : ''}</p>`).join('');
+  }
+  return h || '<p class="nota">Ancora niente: segnate quello che fate e, a fine mese, scrivete i numeri e chiudete il mese.</p>';
+}
+function eventiD(x) {
+  const b = x.b;
+  return EVENTI_D.map(e => {
+    const r = e.req && e.req(x);
+    return `<label class="spunta"><input type="checkbox" data-ev="${e.id}" ${b.eventi.includes(e.id) ? 'checked' : ''} ${r ? 'disabled' : ''} aria-label="${esc(e.testo)}"><span><span>${esc(e.testo)} <span class="fonte">${e.fid ? 'fiducia ' + segno(e.fid) : ''}</span> ${e.rif ? btnRif(e.rif) : ''}</span>${r ? `<span class="motivo">${esc(r)}</span>` : ''}</span></label>`;
+  }).join('');
+}
+function sezNumeri(x) {
+  const b = x.b;
+  return `<div class="card" id="d-numeri"><h2 class="disp">I numeri del mese</h2>
+    <p class="nota">Scrivete i numeri veri, come sono alla fine del mese. Ogni mese partono da quelli del mese prima: cambiate solo ciò che è cambiato.</p>
+    <h3 class="sotto">Le persone</h3><div class="campi">${campoD('membri', 'Persone nei nuclei', b.membri)}${campoD('nuclei', 'Nuclei', b.nuclei)}${campoD('facilitatori', 'Facilitatori pronti', b.facilitatori)}${campoD('usciti', 'Persone uscite questo mese', b.usciti)}</div>
+    <details ${aderentiD(b) ? 'open' : ''}><summary>Aderenti ai servizi: chi usa un servizio della rete senza far parte di un nucleo</summary>
+    <div class="campi">${campoD('energia', 'Energia (comunità energetica o contratto)', b.energia)}${campoD('cura', 'Sportello o cura', b.cura)}${campoD('credito', 'Credito accompagnato', b.credito)}</div></details>
+    <h3 class="sotto">I soldi</h3><div class="campi">${campoD('cassa', 'Cassa della rete (€)', b.cassa)}${campoD('cassaComune', 'Cassa comune (€)', b.cassaComune)}${campoD('entrate', 'Entrate del mese (€)', b.entrate)}${campoD('uscite', 'Uscite del mese (€)', b.uscite)}${campoD('costiFissi', 'Costi fissi al mese (€)', b.costiFissi)}</div>
+    <p class="nota">La cassa della rete paga le spese comuni; la cassa comune è il fondo di aiuto reciproco ${btnRif(['T2.2'])}. Entrate e uscite servono al cruscotto: se non le tenete, lasciate zero.</p>
+    <h3 class="sotto">Che cosa è successo (facoltativo)</h3><div id="d-eventi">${eventiD(x)}</div>
+    <h3 class="sotto">La fiducia</h3><p class="nota">Il Diario la stima con le regole delle simulazioni, da quello che è successo davvero ${btnRif(['T4.2'])}. Se la vostra impressione è diversa, correggetela.</p>
+    <div class="corr" role="radiogroup" aria-label="Correzione della fiducia">${[-1, 0, 1].map(v => `<label><input type="radio" name="corr" data-corr="${v}" ${b.correzione === v ? 'checked' : ''}> ${v > 0 ? '+1' : v < 0 ? '−1' : 'nessuna correzione'}</label>`).join('')}</div>
+    <h3 class="sotto">Note del mese</h3><textarea class="nota-mese" data-campo="nota" maxlength="2000" placeholder="Che cosa è andato bene, che cosa no, che cosa vi siete promessi per il mese prossimo">${esc(b.nota)}</textarea>
+    <div class="prev" id="d-anteprima">${anteprima(x)}</div>
+    <p style="margin:10px 0 0"><button class="primario" id="chiudiD2" style="margin:0">Chiudi il mese →</button></p></div>
+    <div class="card reg"><h2 class="disp">Registro</h2><div id="d-registro">${registroD(x)}</div></div>`;
+}
+function cruscottoD(x) {
+  const st = x.storia;
+  if (!st.length) return '<div class="card"><h2 class="disp">Cruscotto</h2><p class="nota">I grafici partono quando chiudete il primo mese. Accanto ai vostri numeri vedrete la rete curata delle simulazioni.</p></div>';
+  const xmax = Math.min(360, Math.max(36, Math.ceil((x.m + 5) / 12) * 12)), nz = v => (v > 0 ? v : null), et = m => cap(dataMese(x, m));
+  const sog = L => sogliaD(x.abitanti, L), ref = CURATA.persone.slice(0, Math.min(xmax, CURATA.persone.length));
+  const ymax = Math.max(sog(6) * 1.3, 100, ...st.map(s => s.persone * 1.5));
+  const u = st[st.length - 1];
+  const p1 = grafico({ aria: 'Persone del gruppo mese per mese, con la rete curata delle simulazioni, in scala logaritmica', h: 185, xmax, ymin: 1, ymax, log: true, etichetta: et,
+    tick: [1, 10, 100, 1000, 10000, 100000, 1000000].filter(t => t <= ymax), fmt: num, soglie: [2, 3, 4, 5, 6].map(L => ({ y: sog(L), testo: `L${L}: ${num(sog(L))}` })),
+    serie: [{ nome: 'Voi', colore: COL.s2, spessore: 2.5, v: st.map(s => s.persone) }, { nome: 'Nuclei', colore: COL.s1, v: st.map(s => nz(s.membri)) },
+      { nome: 'Aderenti', colore: COL.s3, v: st.map(s => nz(s.aderenti)) }, { nome: 'Rete curata', colore: COL.rif, spessore: 1.5, tratto: true, v: ref }] });
+  const vmax = Math.max(100, ...st.map(s => Math.max(s.cassa, s.cassaComune))) * 1.1, vmin = Math.min(0, ...st.map(s => s.cassa));
+  const p2 = grafico({ aria: 'Cassa della rete e cassa comune, in euro', h: 135, xmax, ymin: vmin, ymax: vmax, tick: tacche(vmin, vmax, 3), fmt: euroBreve, etichetta: et,
+    serie: [{ nome: 'Cassa', colore: COL.s2, v: st.map(s => s.cassa) }, { nome: 'Cassa comune', colore: COL.s1, v: st.map(s => s.cassaComune) }] });
+  const p3a = grafico({ aria: 'Fiducia, da 0 a 10', h: 105, xmax, ymin: 0, ymax: 10, tick: [0, 4, 8], fmt: v => String(v), etichetta: et, banda: { da: 0, a: 4, testo: 'sotto 4: crisi' },
+    serie: [{ nome: 'Fiducia', colore: COL.s2, v: st.map(s => s.fiducia) }] });
+  const amax = Math.max(.3, ...st.map(s => s.abbandoni)) * 1.05;
+  const p3b = grafico({ aria: 'Abbandoni negli ultimi dodici mesi, in percentuale', h: 105, xmax, ymin: 0, ymax: amax, tick: tacche(0, amax, 3), fmt: v => Math.round(v * 100) + '%', etichetta: et,
+    soglie: [{ y: .12, testo: '12%: limite del livello 6' }], serie: [{ nome: 'Abbandoni', colore: COL.s3, v: st.map(s => s.abbandoni) }] });
+  const righe = [['Cibo (GAS)', u.servizi.cibo], ['Energia', u.servizi.energia], ['Credito', u.servizi.credito], ['Sportello o cura', u.servizi.cura]], mx = Math.max(1, ...righe.map(r => r[1]));
+  const p4 = `<div class="barre">${righe.map(([t, v]) => `<div class="riga"><span>${t}</span><span><span class="b" style="width:${(v / mx * 100).toFixed(1)}%" title="${esc(t)}: ${num(v)} persone"></span></span><span class="v">${num(v)}</span></div>`).join('')}</div>`;
+  const tab = `<table class="dati"><thead><tr><th>Mese</th><th>Persone</th><th>Nuclei (membri)</th><th>Aderenti</th><th>Fiducia</th><th>Abbandoni</th><th>Cassa</th><th>Cassa comune</th></tr></thead><tbody>`
+    + st.slice(-12).reverse().map(s => `<tr><td>${esc(dataMese(x, s.m))}</td><td>${num(s.persone)}</td><td>${s.nuclei} (${num(s.membri)})</td><td>${num(s.aderenti)}</td><td>${s.fiducia}</td><td>${Math.round(s.abbandoni * 100)}%</td><td>${euro(s.cassa)}</td><td>${euro(s.cassaComune)}</td></tr>`).join('') + '</tbody></table>';
+  const confronto = u.m <= CURATA.persone.length ? `Al mese ${u.m} del diario (${esc(dataMese(x, u.m))}) la rete curata delle simulazioni aveva di solito ${num(CURATA.persone[u.m - 1])} persone; voi ${num(u.persone)}.` : '';
+  return `<div class="card"><h2 class="disp">Persone e nuclei</h2>${legenda([['Voi, in tutto', COL.s2], ['Membri dei nuclei', COL.s1], ['Aderenti ai servizi', COL.s3], ['Rete curata (simulazioni)', COL.rif, true]])}${p1}
+      <p class="nota">${confronto} La rete curata è la mediana di 300 simulazioni di una rete condotta con cura, in una città di 250.000 abitanti: un termine di paragone, non un obiettivo ${btnRif(['T2.4'])}. Scala logaritmica; le linee sottili sono le soglie dei livelli per ${num(x.abitanti)} abitanti.</p></div>
+    <div class="card"><h2 class="disp">Cassa e cassa comune</h2>${legenda([['Cassa della rete', COL.s2], ['Cassa comune', COL.s1]])}${p2}<p class="nota">Ultimo mese chiuso: entrate ${euro(u.entrate)}, uscite ${euro(u.uscite)}.</p></div>
+    <div class="card"><h2 class="disp">Fiducia e abbandoni</h2><p class="nota" style="margin:0 0 2px">Fiducia (da 0 a 10)</p>${p3a}<p class="nota" style="margin:8px 0 2px">Abbandoni negli ultimi 12 mesi</p>${p3b}</div>
+    <div class="card"><h2 class="disp">Servizi: persone coinvolte</h2>${p4}</div>
+    <details class="card"><summary>Tabella dei dati: ultimi 12 mesi</summary>${tab}</details>`;
+}
+function renderDiario() {
+  GR = []; const x = dia; $('#bMenu').textContent = 'Diario';
+  $('#app').innerHTML = `<div id="d-barra">${barraD(x)}</div><div id="d-avvisi">${avvisiD(x)}</div>`
+    + `<nav class="schede" aria-label="Sezioni">${[['azioni', 'Da fare'], ['mese', 'I numeri'], ['cruscotto', 'Cruscotto']].map(([k, t]) => `<button data-scheda="${k}" class="${scheda === k ? 'on' : ''}">${t}</button>`).join('')}</nav>`
+    + `<div class="griglia"><section data-sez="azioni"><h2 class="sez-t">Da fare</h2><div id="d-livello">${sezLivello(x)}</div><div id="d-azioni">${sezAzioni(x)}</div><div id="d-passi">${sezPassi(x)}</div></section>`
+    + `<section data-sez="mese"><h2 class="sez-t">I numeri</h2>${sezNumeri(x)}</section><section data-sez="cruscotto"><h2 class="sez-t">Cruscotto</h2>${cruscottoD(x)}</section></div>`;
+  document.body.dataset.scheda = scheda;
+}
+// aggiorna le parti che dipendono dal mese aperto; il modulo dei numeri non si ridisegna, così chi scrive non perde il campo
+const PARTI = { 'd-barra': barraD, 'd-avvisi': avvisiD, 'd-livello': sezLivello, 'd-azioni': sezAzioni, 'd-passi': sezPassi, 'd-eventi': eventiD, 'd-anteprima': anteprima, 'd-registro': registroD };
+const chiaveDi = el => {
+  for (const k of ['azd', 'stato', 'pd', 'scelta', 'adesioni', 'ev', 'campo', 'corr', 'voce']) if (el.dataset && el.dataset[k] != null)
+    return `[data-${k}="${CSS.escape(el.dataset[k])}"]` + (el.dataset.id ? `[data-id="${CSS.escape(el.dataset.id)}"]` : '');
+  return el.id ? '#' + CSS.escape(el.id) : null;
+};
+function aggiornaD() {
+  clearTimeout(tAgg); if (!dia || !$('#d-barra')) return;
+  const att = document.activeElement, chiave = att && att !== document.body ? chiaveDi(att) : null;
+  for (const [id, f] of Object.entries(PARTI)) { const el = document.getElementById(id); if (el) el.innerHTML = f(dia); }
+  if (chiave && document.activeElement !== att) { const el = document.querySelector(chiave); if (el) el.focus({ preventScroll: true }); }
+  salvaDiario();
+}
+const aggiornaPresto = () => { clearTimeout(tAgg); tAgg = setTimeout(aggiornaD, 200); };
+function leggiCampo(t) {
+  const b = dia.b, k = t.dataset.campo;
+  if (k === 'nota') { b.nota = t.value.slice(0, 2000); return; }
+  const v = parseInt(t.value, 10);
+  b[k] = Number.isFinite(v) ? (k === 'cassa' ? v : Math.max(0, v)) : 0;
+}
+function controllaD(b) {
+  const k = ['membri', 'nuclei', 'facilitatori', 'usciti', 'energia', 'cura', 'credito', 'cassaComune', 'entrate', 'uscite', 'costiFissi'].find(y => !(Number.isFinite(b[y]) && b[y] >= 0));
+  if (k) return 'I numeri non possono essere negativi (tranne la cassa della rete, se siete in rosso).';
+  if (b.membri > 0 && b.nuclei < 1) return 'Se ci sono persone nei nuclei, c’è almeno un nucleo.';
+  if (b.nuclei > b.membri) return 'Ci sono più nuclei che persone nei nuclei: controllate i numeri.';
+  if (personeD(b) < 1) return 'Il Diario ha bisogno di almeno una persona.';
+  return null;
+}
+function chiudiMeseD() {
+  const x = dia, b = x.b, err = controllaD(b); if (err) { avviso(err); return; }
+  const snap = JSON.stringify(Object.assign({}, x, { precedente: null }));
+  const pv = previsione(x), v = vista(x), N = personeD(b), f0 = x.fiducia, nome = cap(dataMese(x, x.m)), liv0 = x.livello;
+  if (b.az.rendiconto || x.m - x.ultimoRendiconto >= 6) x.ultimoRendiconto = x.m;
+  if (b.az.festa >= 15) { if (!x.festaRiuscita) { x.festaRiuscita = true; x.ultimaFestaRiuscita = x.m; } else if (x.m - x.ultimaFestaRiuscita >= 12) x.ultimaFestaRiuscita = x.m; }
+  if (b.az.bollettino) x.bollettini++;
+  if (b.az.gemmazione) x.gemmazioni++;
+  for (const id of b.eventi) { const e = EVENTI_D.find(y => y.id === id); if (e && e.dopo) e.dopo(x); }
+  x.fiducia = pv.fiducia; x.persi.push(b.usciti); x.base.push(x.personeInizio);
+  const fatte = AZIONI_D.filter(a => (a.numero ? b.az[a.id] > 0 : b.az[a.id])).map(a => (a.id === 'festa' ? `festa con ${num(b.az.festa)} persone` : a.testo.toLowerCase()));
+  const eventi = b.eventi.map(id => (EVENTI_D.find(y => y.id === id) || {}).breve).filter(Boolean);
+  notaD(x, `Mese chiuso: persone ${num(x.personeInizio)} → ${num(N)}, fiducia ${f0} → ${x.fiducia}${pv.voci.length ? ' (' + pv.voci.map(z => `${z.t} ${segno(z.v)}`).join(', ') + ')' : ''}, cassa ${euro(b.cassa)}, cassa comune ${euro(b.cassaComune)}.`);
+  if (fatte.length) notaD(x, 'Fatto questo mese: ' + fatte.join('; ') + '.');
+  if (eventi.length) notaD(x, 'È successo: ' + eventi.join('; ') + '.');
+  if (b.nota) notaD(x, 'Note: ' + b.nota);
+  while (x.livello <= 6 && condD(v, x.livello).every(c => c.ok)) { x.livello++; x.livelloMese[x.livello] = x.m; notaD(x, MESSAGGI[x.livello]); }
+  x.storia.push({ m: x.m, livello: x.livello, persone: N, membri: b.membri, aderenti: aderentiD(b), nuclei: b.nuclei, facilitatori: b.facilitatori,
+    cassa: b.cassa, cassaComune: b.cassaComune, entrate: b.entrate, uscite: b.uscite, fiducia: x.fiducia, abbandoni: +abbandoni12D(x, false).toFixed(3), incontro: !!b.az.incontro,
+    servizi: { cibo: x.fatti.distribuzione ? b.membri : 0, energia: b.energia, credito: b.credito, cura: b.cura } });
+  x.precedente = snap; x.m++; x.personeInizio = N;
+  x.b = bozza({ membri: b.membri, nuclei: b.nuclei, energia: b.energia, cura: b.cura, credito: b.credito, facilitatori: b.facilitatori, cassa: b.cassa, cassaComune: b.cassaComune, costiFissi: b.costiFissi });
+  salvaDiario(); renderDiario(); window.scrollTo(0, 0);
+  avviso(`${nome} chiuso.${x.livello > liv0 ? ' ' + (x.livello > 6 ? 'Strada completata!' : `Livello ${x.livello - 1} completato!`) : ''} Si apre ${dataMese(x, x.m)}.`);
+}
+function riapriD() {
+  if (!dia || !dia.precedente) return;
+  const prima = cap(dataMese(dia, dia.m - 1));
+  dia = JSON.parse(dia.precedente); dia.precedente = null; salvaDiario(); chiudiVelo(); renderDiario(); avviso(`${prima} è di nuovo aperto: correggete e richiudetelo.`);
+}
+function scaricaD() {
+  const nome = (dia.nome || dia.citta || 'gruppo').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'gruppo';
+  const bl = new Blob([JSON.stringify(dia)], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(bl); a.download = `diario-rivoluzione-silenziosa-${nome}-mese-${dia.m}.json`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function caricaFile(f) {
+  const r = new FileReader();
+  r.onload = () => {
+    let o = null; try { o = JSON.parse(r.result); } catch (e) { o = null; }
+    if (!validoD(o)) { avviso('Il file non è un Diario della Rivoluzione silenziosa.'); return; }
+    dia = o; salvaDiario(); chiudiVelo(); scheda = 'azioni'; renderDiario(); window.scrollTo(0, 0); avviso(`Diario caricato: ${dataMese(dia, dia.m)}, mese ${dia.m}.`);
+  };
+  r.readAsText(f);
+}
+function avviso(t) { const a = $('#avviso'); a.textContent = t; a.hidden = false; clearTimeout(avviso.t); avviso.t = setTimeout(() => { a.hidden = true; }, 6500); }
+function chiudiVelo() { $('#velo').hidden = true; $('#velo').innerHTML = ''; }
+function menuD() {
+  $('#velo').innerHTML = `<div class="modale" role="dialog" aria-modal="true" aria-labelledby="mm"><h2 class="disp" id="mm">Diario</h2>
+    <p class="nota">Il Diario si salva da solo in questo browser e non manda dati a nessuno. Per non perderlo, o per portarlo su un altro dispositivo, scaricatelo ogni tanto e poi caricatelo.</p>
+    ${dia ? '<button class="opzione" id="menuScaricaD">Scarica il diario</button>' : ''}
+    <button class="opzione" id="menuCarica">Carica un diario da un file</button><input type="file" class="file" accept=".json,application/json" hidden>
+    ${dia && dia.precedente ? `<button class="opzione" id="menuRiapriD">Riapri l’ultimo mese chiuso (${esc(dataMese(dia, dia.m - 1))})</button>` : ''}
+    ${dia ? '<button class="opzione" id="menuDati">I dati del gruppo: nome, città, abitanti</button><button class="opzione" id="menuStampa">Stampa il diario di questo mese</button>' : ''}
+    <button class="opzione" id="menuNuovo">Inizia un diario nuovo</button>
+    <button class="opzione" id="menuChiudi">Chiudi</button></div>`;
+  $('#velo').hidden = false; const p = $('#velo .opzione'); if (p) p.focus();
+}
+function datiGruppo() {
+  const x = dia;
+  $('#velo').innerHTML = `<div class="modale" role="dialog" aria-modal="true" aria-labelledby="md"><h2 class="disp" id="md">I dati del gruppo</h2>
+    <fieldset><legend>Il gruppo</legend><input class="largo" name="gnome" maxlength="60" value="${esc(x.nome)}" placeholder="Per esempio: nucleo di via Roma" aria-label="Nome del gruppo"></fieldset>
+    <fieldset><legend>Dove siete</legend><div class="campi"><label>Città o paese<input name="gcitta" maxlength="60" value="${esc(x.citta)}"></label>
+    <label>Abitanti<input type="number" name="gabitanti" min="1000" step="1" inputmode="numeric" value="${x.abitanti}"></label></div>
+    <p class="nota"><label><input type="checkbox" name="gmag" ${x.mag ? 'checked' : ''}> Nella nostra regione opera una MAG</label></p></fieldset>
+    <p><button class="primario" id="salvaDati" style="margin:0 8px 0 0">Salva</button><button class="vai" id="menuChiudi">Annulla</button></p></div>`;
+  $('#velo').hidden = false;
+}
+function salvaDatiGruppo() {
+  const ab = parseInt($('[name=gabitanti]').value, 10);
+  if (!Number.isFinite(ab) || ab < 1000) { avviso('Scrivete quanti abitanti ha il vostro comune (almeno 1.000).'); return; }
+  const x = dia; x.nome = $('[name=gnome]').value.trim().slice(0, 60); x.citta = $('[name=gcitta]').value.trim().slice(0, 60); x.abitanti = ab; x.mag = $('[name=gmag]').checked;
+  notaD(x, 'Dati del gruppo aggiornati.'); salvaDiario(); chiudiVelo(); renderDiario(); avviso('Dati del gruppo salvati.');
+}
+function renderInizio() {
+  GR = []; const salvato = leggiDiario(), oggi = new Date();
+  $('#bMenu').textContent = 'Diario';
+  const ripresa = salvato ? `<div class="card"><b>C’è un diario salvato</b>${salvato.nome ? ' di ' + esc(salvato.nome) : ''}: ${esc(dataMese(salvato, salvato.m))}, mese ${salvato.m} del diario, livello ${Math.min(6, salvato.livello)}. <button class="vai" id="continuaDiario">Continua</button></div>` : '';
+  $('#app').innerHTML = `<div class="inizio"><div class="card"><h2 class="disp">La strada della rete, mese per mese</h2>
+    <p>Il Diario guida un gruppo a costruire una rete di mutualità nella sua città: dal primo nucleo al riconoscimento del Comune. La strada è divisa in <b>sei livelli</b>, e ogni passo dice a quale <b>ente reale</b> vi state agganciando: un gruppo di acquisto solidale, una banca cooperativa, un ente giuridico, una comunità energetica, una cooperativa sociale, il Comune, una fondazione.</p>
+    <p>I numeri li scrivete voi: alla fine di ogni mese, le persone, le casse, quello che avete fatto. Il Diario vi dice a che punto siete, che cosa manca e qual è il passo dopo.</p>
+    <p class="nota">La strada, le soglie e le regole della fiducia vengono dalle simulazioni del progetto: 300 storie simulate di una rete in una città di 250.000 abitanti, insieme alle prove sulla cassa comune e sul patto con soglia ${btnRif(['T2.4'])}. Accanto ai vostri numeri vedrete la «rete curata»: dove arriva, di solito, una rete condotta con cura. È un termine di paragone, non una gara.</p>
+    <p class="nota">Il Diario resta in questo browser: niente account, nessun dato inviato a nessuno.</p></div>
+    ${ripresa}
+    <fieldset><legend>Il vostro gruppo</legend><input class="largo" name="dnome" maxlength="60" placeholder="Per esempio: nucleo di via Roma (facoltativo)" aria-label="Nome del gruppo"></fieldset>
+    <fieldset><legend>Dove siete ${btnRif(['T1.3'])}</legend><div class="campi"><label>Città o paese<input name="dcitta" maxlength="60" placeholder="per esempio Siracusa"></label>
+    <label>Abitanti del comune o della zona<input type="number" name="dabitanti" min="1000" step="1" inputmode="numeric" placeholder="per esempio 120000"></label></div>
+    <p class="nota">Dal livello 3 le soglie di persone sono proporzionali agli abitanti, come le fasi del programma: l’ultimo livello è il 2%. Nei centri sotto i 50.000 abitanti le soglie hanno un minimo. La città serve solo a cercare gli enti vicino a voi su Google Maps, quando lo chiedete.</p>
+    <p class="nota"><label><input type="checkbox" name="dmag"> Nella nostra regione opera una MAG, mutua per l’autogestione</label> ${btnRif(['E2.2'])}</p></fieldset>
+    <fieldset><legend>Il primo mese del diario</legend><div class="campi"><label>Mese<select name="dmese">${MESI.map((n, i) => `<option value="${i + 1}" ${i === oggi.getMonth() ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    <label>Anno<input type="number" name="danno" min="2000" max="2100" step="1" inputmode="numeric" value="${oggi.getFullYear()}"></label></div></fieldset>
+    <fieldset><legend>Da dove partite</legend><div class="campi"><label>Persone nel primo nucleo<input type="number" name="dmembri" min="1" step="1" inputmode="numeric" value="5"></label>
+    <label>Nuclei<input type="number" name="dnuclei" min="1" step="1" inputmode="numeric" value="1"></label>
+    <label>Cassa della rete (€)<input type="number" name="dcassa" step="1" inputmode="numeric" value="0"></label>
+    <label>Cassa comune (€)<input type="number" name="dcassacomune" min="0" step="1" inputmode="numeric" value="0"></label></div>
+    <p class="nota">Per cominciare bastano cinque persone: voi e altre quattro. Se avete già fatto qualche passo, come la cassa comune, lo segnerete dentro il diario con «È già fatto».</p></fieldset>
+    <p><button class="primario" id="iniziaDiario" style="margin:0 8px 0 0">${salvato ? 'Inizia un diario nuovo (sostituisce quello salvato)' : 'Inizia il diario'}</button><button class="vai" id="caricaInizio">Carica un diario da un file</button><input type="file" class="file" accept=".json,application/json" hidden></p></div>`;
+}
+function iniziaDiario() {
+  const v = n => $(`[name=${n}]`), int = (n, d) => { const x = parseInt(v(n).value, 10); return Number.isFinite(x) ? x : d; };
+  const abitanti = int('dabitanti', NaN);
+  if (!Number.isFinite(abitanti) || abitanti < 1000) { avviso('Scrivete quanti abitanti ha il vostro comune, o la zona dove lavorate (almeno 1.000): servono per le soglie dei livelli.'); v('dabitanti').focus(); return; }
+  const membri = Math.max(1, int('dmembri', 5)), nuclei = Math.max(1, Math.min(membri, int('dnuclei', 1)));
+  const anno0 = Math.max(2000, Math.min(2100, int('danno', new Date().getFullYear()))), mese0 = Math.max(1, Math.min(12, int('dmese', 1)));
+  dia = nuovoDiario({ nome: v('dnome').value.trim().slice(0, 60), citta: v('dcitta').value.trim().slice(0, 60), abitanti, mag: v('dmag').checked,
+    inizio: `${anno0}-${String(mese0).padStart(2, '0')}`, membri, nuclei, cassa: int('dcassa', 0), cassaComune: Math.max(0, int('dcassacomune', 0)) });
+  notaD(dia, `Diario aperto: ${num(membri)} ${membri === 1 ? 'persona' : 'persone'} in ${nuclei} ${nuclei === 1 ? 'nucleo' : 'nuclei'}${dia.citta ? ', a ' + dia.citta : ''}.`);
+  scheda = 'azioni'; salvaDiario(); renderDiario(); window.scrollTo(0, 0);
+}
+
+/* ---------- grafici: SVG, una scala per grafico, passaggio del puntatore ---------- */
+function scala(v0, v1, p0, p1, log) {
+  if (log) { const a = Math.log10(v0), b = Math.log10(v1); return v => p0 + (Math.log10(Math.max(v, v0)) - a) / (b - a) * (p1 - p0); }
+  return v => p0 + (v - v0) / ((v1 - v0) || 1) * (p1 - p0);
+}
+function tacche(a, b, n) {
+  const span = (b - a) || 1, m = Math.pow(10, Math.floor(Math.log10(span / n)));
+  const passo = [1, 2, 5, 10].map(k => k * m).find(k => span / k <= n) || 10 * m, out = [];
+  for (let v = Math.ceil(a / passo) * passo; v <= b + 1e-9; v += passo) out.push(+v.toFixed(8));
+  return out;
+}
+function grafico(o) {
+  const W = 340, H = o.h || 140, ml = 42, mr = 66, mt = 8, mb = 18;
+  const X = scala(1, Math.max(2, o.xmax), ml, W - mr), Y = scala(o.ymin, o.ymax, H - mb, mt, o.log);
+  let h = `<svg class="gr" viewBox="0 0 ${W} ${H}" data-g="${GR.length}" role="img" aria-label="${esc(o.aria)}">`;
+  if (o.banda) { const y1 = Y(o.banda.a), y2 = Y(o.banda.da); h += `<rect x="${ml}" y="${y1}" width="${W - mr - ml}" height="${y2 - y1}" fill="#B3261E" opacity=".08"/><text class="ax" x="${ml + 4}" y="${y2 - 4}">${esc(o.banda.testo)}</text>`; }
+  for (const t of o.tick) { const y = Y(t); h += `<line class="grid" x1="${ml}" x2="${W - mr}" y1="${y}" y2="${y}"/><text class="ax" x="${ml - 5}" y="${y + 3}" text-anchor="end">${esc(o.fmt(t))}</text>`; }
+  for (const sg of o.soglie || []) { if (sg.y < o.ymin || sg.y > o.ymax) continue; const y = Y(sg.y); h += `<line class="soglia" x1="${ml}" x2="${W - mr}" y1="${y}" y2="${y}"/><text class="ax sg" x="${ml + 4}" y="${y - 2}">${esc(sg.testo)}</text>`; }
+  const anni = o.xmax / 12, passo = anni <= 5 ? 1 : anni <= 10 ? 2 : 5;
+  for (let a = passo; a <= anni; a += passo) h += `<text class="ax" x="${X(a * 12)}" y="${H - 5}" text-anchor="middle">${a}${a + passo > anni ? (a === 1 ? ' anno' : ' anni') : ''}</text>`;
+  const labs = [];
+  for (const se of o.serie) {
+    const pts = []; let ult = -1;
+    se.v.forEach((v, i) => { if (v != null && i < o.xmax) { pts.push(`${X(i + 1).toFixed(1)},${Y(v).toFixed(1)}`); ult = i; } });
+    if (!pts.length) continue;
+    h += `<polyline fill="none" stroke="${se.colore}" stroke-width="${se.spessore || 2}"${se.tratto ? ' stroke-dasharray="5 4"' : ''} stroke-linejoin="round" stroke-linecap="round" points="${pts.join(' ')}"/>`;
+    if (pts.length === 1) h += `<circle cx="${X(ult + 1).toFixed(1)}" cy="${Y(se.v[ult]).toFixed(1)}" r="3" fill="${se.colore}"/>`;
+    labs.push({ x: X(ult + 1) + 5, y: Y(se.v[ult]) + 3, t: se.nome });
+  }
+  labs.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labs.length; i++) for (let j = 0; j < i; j++) if (Math.abs(labs[i].x - labs[j].x) < 55 && labs[i].y - labs[j].y < 10) labs[i].y = labs[j].y + 10;
+  const n = Math.max(1, ...o.serie.map(se => Math.min(se.v.length, o.xmax)));
+  if (o.serie.length > 1) labs.forEach(l => { h += `<text class="lab" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}">${esc(l.t)}</text>`; });
+  h += `<line class="croce" x1="0" x2="0" y1="${mt}" y2="${H - mb}" visibility="hidden"/><rect class="area" x="${ml}" y="${mt}" width="${W - mr - ml}" height="${H - mt - mb}" fill="transparent"/></svg>`;
+  GR.push({ X, ml, mr, W, xmax: o.xmax, serie: o.serie, fmt: o.fmt, n, et: o.etichetta });
+  return h;
+}
+const legenda = v => `<div class="leg">${v.map(([t, c, tr]) => `<span><i style="background:${tr ? `repeating-linear-gradient(90deg,${c} 0 5px,transparent 5px 8px)` : c}"></i>${esc(t)}</span>`).join('')}</div>`;
+function puntatore(e) {
+  const r = e.target && e.target.closest ? e.target.closest('rect.area') : null, tip = $('#tip');
+  if (!r) { if (tipOn) { tip.hidden = true; document.querySelectorAll('.gr .croce').forEach(x => x.setAttribute('visibility', 'hidden')); tipOn = false; } return; }
+  const svg = r.ownerSVGElement, d = GR[+svg.dataset.g]; if (!d) return;
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const m = Math.max(1, Math.min(d.n, Math.round(1 + (p.x - d.ml) / (d.W - d.mr - d.ml) * (Math.max(2, d.xmax) - 1))));
+  const cr = svg.querySelector('.croce'), x = d.X(m); cr.setAttribute('x1', x); cr.setAttribute('x2', x); cr.setAttribute('visibility', 'visible');
+  tip.innerHTML = `<b>${esc(d.et ? d.et(m) : 'Mese ' + m)}</b> <span class="nota">· mese ${m}</span>` + d.serie.map(se => `<div><i style="background:${se.colore}"></i>${esc(se.nome)}: ${se.v[m - 1] == null ? '—' : esc(d.fmt(se.v[m - 1]))}</div>`).join('');
+  tip.hidden = false; tip.style.left = Math.min(window.innerWidth - 210, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; tipOn = true;
+}
+
+/* ---------- Teoria ed Enti ---------- */
+const btnRif = rif => {
+  const r = rif || [], t = r.filter(x => x[0] === 'T' && !x.startsWith('T5.')).slice(0, 1), e = r.filter(x => x[0] === 'E').slice(0, 1), a = r.filter(x => x.startsWith('T5.'));
+  return t.map(v => `<button class="rif" data-voce="${v}" title="Teoria, voce ${v.slice(1)}" aria-label="Teoria, voce ${v.slice(1)}">?</button>`).join('')
+    + a.map(x => `<button class="rif-a" data-voce="${x}" title="Gli autori, voce ${x.slice(1)}">${esc(AUTORI[x] || x)}</button>`).join('')
+    + e.map(v => `<button class="rif" data-voce="${v}" title="Enti, scheda ${v.slice(1)}" aria-label="Enti, scheda ${v.slice(1)}">i</button>`).join('');
+};
+const blocco = (t, x) => (x ? `<div class="bl"><b>${t}</b> ${esc(x)}</div>` : '');
+function corpo(v, tipo) {
+  if (tipo === 'E') return blocco('Che cos’è.', v.cosa) + blocco('Che cosa fa.', v.fa) + blocco('Nel Diario.', v.diario)
+    + `<div class="bl conf"><b>⚠ Che cosa non può fare.</b> ${esc(v.non)}</div>` + blocco('Fonte.', v.fonte) + cercaD(v.cerca);
+  return (v.opera ? `<p class="nota">Opere: ${esc(v.opera)}</p>` : '') + blocco(v.autore ? 'L’idea.' : 'La teoria.', v.teoria)
+    + blocco('La realtà.', v.realta) + blocco('Nel Diario.', v.diario) + (v.attenzione ? `<div class="bl conf"><b>⚠ Attenzione.</b> ${esc(v.attenzione)}</div>` : '');
+}
+function mappaAgganci() {
+  return `<table class="mappa"><tbody>${[1, 2, 3, 4, 5, 6].map(L => `<tr><td><b>L${L}</b></td><td>${esc(LIVELLI[L].nome)}</td><td>${LIVELLI[L].agganci.map(badge).join(' ')}</td></tr>`).join('')}</tbody></table>`;
+}
+function apriPannello(tipo, evid) {
+  const dati = tipo === 'T' ? TEORIA : ENTI;
+  $('#pannello').innerHTML = `<div class="pann-t"><button data-tab="T" class="${tipo === 'T' ? 'on' : ''}">Teoria</button><button data-tab="E" class="${tipo === 'E' ? 'on' : ''}">Enti</button><button id="chiudiPann">✕ Torna al Diario</button></div>`
+    + (tipo === 'T' ? '<p class="nota">Perché la strada è fatta così: l’idea, la realtà italiana, e che cosa ne fa il Diario. Le etichette dicono da dove viene ogni affermazione: [TEORIA] un’idea del progetto, [PROGRAMMA] il programma e l’app Terra Libera, [REALTÀ: fonte] una norma o un fatto documentato, [SIMULAZIONE] un’ipotesi o un risultato delle simulazioni.</p>'
+      : `<p class="nota">Gli enti reali a cui la rete si aggancia, livello dopo livello: che cosa sono, che cosa fanno, che cosa non possono fare, e dove cercarli vicino a voi. Prima di affidarvi a un posto trovato su Google Maps, guardate chi lo gestisce.</p>${mappaAgganci()}`)
+    + dati.map(c => `<h3>${esc(c.cap)}</h3>${c.nota ? `<p class="nota">${esc(c.nota)}</p>` : ''}` + c.voci.map(v => `<details id="v-${v.id}" ${v.id === evid ? 'open class="evid"' : ''}><summary><b>${v.id.slice(1)}</b> ${esc(v.titolo)}</summary>${corpo(v, tipo)}</details>`).join('')).join('');
+  $('#pannello').hidden = false;
+  if (evid) { const el = document.getElementById('v-' + evid); if (el) el.scrollIntoView({ block: 'center' }); }
+  else $('#chiudiPann').focus();
+}
+const apriVoce = id => apriPannello(id[0], id);
+
+/* ---------- comandi ---------- */
+document.addEventListener('click', e => {
+  if (e.target.id === 'velo') { chiudiVelo(); return; }
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.voce) { e.preventDefault(); apriVoce(d.voce); return; }
+  if (d.tab) { apriPannello(d.tab); return; }
+  if (d.scheda) { scheda = d.scheda; document.body.dataset.scheda = scheda; document.querySelectorAll('.schede button').forEach(x => x.classList.toggle('on', x.dataset.scheda === scheda)); window.scrollTo(0, 0); return; }
+  if (d.pd) { if (dia) azionePasso(d.pd, d.id); return; }
+  switch (b.id) {
+    case 'chiudiD': case 'chiudiD2': if (dia) chiudiMeseD(); break;
+    case 'iniziaDiario': iniziaDiario(); break;
+    case 'continuaDiario': dia = leggiDiario(); if (dia) { scheda = 'azioni'; renderDiario(); } break;
+    case 'bTeoria': apriPannello('T'); break;
+    case 'bEnti': apriPannello('E'); break;
+    case 'bMenu': menuD(); break;
+    case 'chiudiPann': $('#pannello').hidden = true; break;
+    case 'menuScaricaD': scaricaD(); break;
+    case 'menuRiapriD': riapriD(); break;
+    case 'menuDati': datiGruppo(); break;
+    case 'salvaDati': salvaDatiGruppo(); break;
+    case 'menuStampa': chiudiVelo(); setTimeout(() => window.print(), 60); break;
+    case 'menuNuovo': chiudiVelo(); dia = null; renderInizio(); window.scrollTo(0, 0); break;
+    case 'menuChiudi': chiudiVelo(); break;
+    case 'menuCarica': case 'caricaInizio': { const f = b.parentElement.querySelector('input.file'); if (f) f.click(); break; }
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.matches('input.file') && t.files[0]) { caricaFile(t.files[0]); t.value = ''; return; }
+  if (!dia) return;
+  const d = t.dataset;
+  if (d.azd) { const a = AZIONI_D.find(y => y.id === d.azd); dia.b.az[d.azd] = a.numero ? Math.max(0, parseInt(t.value, 10) || 0) : t.checked; aggiornaD(); return; }
+  if (d.stato) { dia[d.stato] = t.checked; const s = STATI_D.find(y => y.id === d.stato); notaD(dia, `${s.testo}: ${t.checked ? 'sì' : 'non più'}.`); aggiornaD(); return; }
+  if (d.ev) { const ev = dia.b.eventi; if (t.checked) { if (!ev.includes(d.ev)) ev.push(d.ev); } else dia.b.eventi = ev.filter(y => y !== d.ev); aggiornaD(); return; }
+  if (d.corr != null) { dia.b.correzione = +d.corr; aggiornaD(); return; }
+  if (d.scelta) { const id = d.scelta; if (dia.avviati[id]) dia.avviati[id].scelta = t.value; else dia.b.scelte[id] = t.value; aggiornaD(); return; }
+  if (d.adesioni) { const st = dia.avviati[d.adesioni]; if (st) st.adesioni = Math.max(0, parseInt(t.value, 10) || 0); aggiornaD(); return; }
+  if (d.campo) { leggiCampo(t); aggiornaD(); }
+});
+document.addEventListener('input', e => {
+  const t = e.target; if (!dia) return;
+  if (t.dataset.campo) { leggiCampo(t); aggiornaPresto(); }
+  else if (t.dataset.adesioni) { const st = dia.avviati[t.dataset.adesioni]; if (st) { st.adesioni = Math.max(0, parseInt(t.value, 10) || 0); salvaDiario(); } }
+  else if (t.dataset.azd && t.type === 'number') { dia.b.az[t.dataset.azd] = Math.max(0, parseInt(t.value, 10) || 0); aggiornaPresto(); }
+});
+document.addEventListener('pointermove', puntatore);
+document.addEventListener('pointerdown', puntatore);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (!$('#velo').hidden) chiudiVelo(); else $('#pannello').hidden = true; return; }
+  if (e.target.matches('input,select,textarea') || !$('#velo').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 't') apriPannello('T'); else if (k === 'e') apriPannello('E');
+});
+let chiusiPrimaDiStampare = [];
+window.addEventListener('beforeprint', () => { chiusiPrimaDiStampare = [...document.querySelectorAll('main details:not([open])')]; chiusiPrimaDiStampare.forEach(d => { d.open = true; }); });
+window.addEventListener('afterprint', () => { chiusiPrimaDiStampare.forEach(d => { d.open = false; }); chiusiPrimaDiStampare = []; });
+
+// per le prove automatiche
+window.__diario = () => dia;
+window.__voci = () => [...TEORIA, ...ENTI].flatMap(c => c.voci.map(v => v.id));
+window.__rif = () => { const r = new Set(); const add = a => (a || []).forEach(v => r.add(v)); Object.values(PASSI).forEach(p => add(p.rif)); AZIONI_D.forEach(a => add(a.rif)); STATI_D.forEach(a => add(a.rif)); EVENTI_D.forEach(a => add(a.rif)); IMPOSSIBILI.forEach(a => add(a.rif)); Object.values(AGGANCI).forEach(a => r.add(a.voce)); ['T1.3', 'T5.2', 'T2.4', 'T2.2', 'T4.2', 'T4.1', 'T5.8', 'T4.3', 'T4.4', 'E2.2'].forEach(v => r.add(v)); return [...r]; };
+
+if (window.top === window && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+dia = leggiDiario();
+if (dia) renderDiario(); else renderInizio();
+})();
+</script>
+</body>
+</html>

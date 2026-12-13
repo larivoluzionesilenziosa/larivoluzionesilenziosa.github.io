@@ -5,10 +5,14 @@ chiamato NOMEACCOUNT.github.io (i passi sono nella guida «Terra-Libera-pubblica
 
 index.html             l'app
 manifest.webmanifest   nome, colori e icone dell'app installata
-sw.js                  la copia locale che fa funzionare l'app senza rete
+sw.js                  la copia locale che fa funzionare l'app e il Diario senza rete
 privacy.html           l'informativa sulla privacy (serve al Play Store)
+diario.html            il Diario della Rivoluzione silenziosa: la guida della rete, mese per mese
 icon-*.png             le icone
+La-rivoluzione-silenziosa-saggio.pdf   il saggio teorico (lo apre la sezione «Insieme» delle idee)
 .nojekyll              fa pubblicare a GitHub anche la cartella .well-known
+
+Il vecchio gioco.html non serve più: se è ancora nel repository, va cancellato.
 
 Per il Play Store servirà anche il file .well-known/assetlinks.json:
 lo dà PWABuilder, e poi quello definitivo il Play Console (vedi la guida).
