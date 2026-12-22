@@ -203,6 +203,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const strip=h=>String(h||'').replace(/<[^>]+>/g,'');
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const SITO='https://larivoluzionesilenziosa.github.io/progetto/';
 const A={};D.actions.forEach(a=>A[a.id]=a);
 const AN={};D.anelli.forEach(n=>AN[n.n]=n);
 const CAT={};D.tl.forEach(c=>CAT[c.id]=c);
@@ -306,6 +307,7 @@ function vOggi(){
  h+=`</section>`;
  h+=`<section><h2>I dieci anelli</h2><p class="muted small">Dove il capitale ha bisogno di noi, ogni giorno. Ogni anello è anche un punto dove la catena si può allentare.</p><div class="rings">${D.anelli.map(n=>`<a class="ring" href="#anello-${n.n}">${ico(n.n)}<div><b>${esc(n.breve)}</b><span>${n.azioni.length} azioni</span></div><i></i></a>`).join('')}</div></section>`;
  h+=`<section class="card"><p class="kicker">Il programma in una frase</p><p>${esc(D.front.frase)}</p><div class="btns"><a class="btn ghost small" href="#leggi">Leggi tutto</a><a class="btn ghost small" href="#regole">Le dodici regole</a></div></section>`;
+ h+=`<section class="card"><h2 style="margin-top:.1em">Il sito del progetto</h2><p class="small">L’idea in tre frasi, come si comincia, il libro, i video, il volantino e i contatti: è la pagina da mandare a chi non conosce ancora il progetto.</p><a class="btn ghost" href="${SITO}" data-act="sito">Apri il sito</a></section>`;
  const bd=S.bil.d.filter(Boolean);
  h+=`<section class="card"><h2 style="margin-top:.1em">Il bilancio della talpa</h2><p class="small">Da compilare a gennaio e poi ogni tre mesi. Serve a te, non a qualcuno che ti giudica.</p>${bd.length?`<p class="small muted">Ultima compilazione: ${dataIt(bd[bd.length-1])}</p>`:''}<a class="btn" href="#bilancio">${bd.length?'Apri il bilancio':'Comincia il bilancio'}</a></section>`;
  return h;
@@ -539,7 +541,8 @@ function vDati(){
  <div id="delbox"><button class="btn small ghost" type="button" data-act="del-ask">Cancella tutto</button></div></section>
  <section class="card" id="privacy"><h3 style="margin-top:.1em">Informativa sulla privacy</h3><p class="small">${esc(D.privacy.intro)}</p>${D.privacy.parti.map(([x,y])=>`<p class="small"><strong>${esc(x)}.</strong> ${esc(y)}</p>`).join('')}<p class="small muted">Ultimo aggiornamento: ${esc(D.privacy.agg)}.</p></section>
  <section class="card"><h3 style="margin-top:.1em">Metterla sul telefono come un’app</h3><p class="small"><strong>Android</strong> (Chrome): apri la pagina, menu ⋮, «Aggiungi a schermata Home».<br><strong>iPhone</strong> (Safari): apri la pagina, pulsante Condividi, «Aggiungi alla schermata Home».</p><p class="small muted">Serve che la pagina sia aperta da un indirizzo web (https). Se hai solo il file sul telefono, aprilo con il browser: funziona lo stesso, ma non si può mettere nella schermata Home.</p></section>
- <section class="card"><h3 style="margin-top:.1em">Che cosa c’è dentro</h3><p class="small">Il testo integrale del programma <em>La rivoluzione silenziosa</em> (${esc(D.front.versione)}) con le sue fonti; le ${D.idee.length} idee che lo spiegano, ciascuna in tre righe${NG('insieme')?` (le ultime ${NG('insieme')} riassumono il saggio teorico)`:''}; la mappa della terra libera, con le ricerche pronte su Google Maps e i link nazionali controllati il ${esc(D.verifica)}.</p><p class="small"><span class="m mD">D</span> dato: ciò che dicono i testi o ciò che è documentato · <span class="m mR">R</span> ricostruzione: ciò che il programma ne ricava · <span class="m mI">I</span> interpretazione e ipotesi, compresa la scommessa centrale.</p><p class="small muted">Tutto ciò che il programma propone è legale e non violento. Dove si parla di soldi, contratti, debiti o salute indica direzioni, non consigli personali: prima di scegliere, informati presso un sindacato, un patronato, un consulente indipendente, un medico. Norme e dati valgono alla data della versione.</p><p class="small muted">Terra Libera · app versione 1.1 · 8 dicembre 2026. Caratteri: Anton e Lexend, con licenza SIL Open Font License 1.1.</p></section>`;
+ <section class="card"><h3 style="margin-top:.1em">Il sito del progetto</h3><p class="small">Che cos’è la rivoluzione silenziosa, come si comincia, il libro, i video, il volantino e i contatti.</p><a class="btn small ghost" href="${SITO}" data-act="sito">Apri il sito</a></section>
+ <section class="card"><h3 style="margin-top:.1em">Che cosa c’è dentro</h3><p class="small">Il testo integrale del programma <em>La rivoluzione silenziosa</em> (${esc(D.front.versione)}) con le sue fonti; le ${D.idee.length} idee che lo spiegano, ciascuna in tre righe${NG('insieme')?` (le ultime ${NG('insieme')} riassumono il saggio teorico)`:''}; la mappa della terra libera, con le ricerche pronte su Google Maps e i link nazionali controllati il ${esc(D.verifica)}.</p><p class="small"><span class="m mD">D</span> dato: ciò che dicono i testi o ciò che è documentato · <span class="m mR">R</span> ricostruzione: ciò che il programma ne ricava · <span class="m mI">I</span> interpretazione e ipotesi, compresa la scommessa centrale.</p><p class="small muted">Tutto ciò che il programma propone è legale e non violento. Dove si parla di soldi, contratti, debiti o salute indica direzioni, non consigli personali: prima di scegliere, informati presso un sindacato, un patronato, un consulente indipendente, un medico. Norme e dati valgono alla data della versione.</p><p class="small muted">Terra Libera · app versione 1.1 · 22 dicembre 2026. Caratteri: Anton e Lexend, con licenza SIL Open Font License 1.1.</p></section>`;
 }
 function vNo(){return head('Pagina non trovata')+'<p><a href="#oggi">Torna a Oggi</a></p>';}
 
@@ -587,6 +590,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b||b.tagName==='FORM'||b.tagName==='INPUT'&&b.type!=='button'||b.tagName==='SELECT'||b.tagName==='TEXTAREA')return;
  const act=b.dataset.act;
  if(act==='close')closeSheet();
+ else if(act==='sito'){if(navigator.onLine===false){e.preventDefault();toast('Per aprire il sito serve la rete');}}
  else if(act==='dove'){S.ui.dove=b.dataset.v;save();const m=location.hash.match(/^#terra-([a-z]+)/);const sec=document.getElementById('ind');if(m&&sec&&CAT[m[1]]){sec.outerHTML=gmSection(CAT[m[1]]);const nb=document.querySelector(`#ind [data-act="dove"][data-v="${b.dataset.v}"]`);if(nb)nb.focus();}else route();}
  else if(act==='intro'){S.intro=true;save();route();}
  else if(act==='f'){S.ui.f=S.ui.f||{};S.ui.f[b.dataset.k]=S.ui.f[b.dataset.k]===b.dataset.v?'':b.dataset.v;save();route();}
