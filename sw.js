@@ -2,7 +2,7 @@
 // Questo file si occupa SOLO dei file dell'app elencati in FILE. Tutto il resto dello stesso indirizzo
 // (il sito /progetto/, /cose-libere/, i PDF) passa dalla rete, come se questo file non ci fosse.
 // A ogni modifica dell'app si cambia VERSIONE: così i telefoni scaricano la copia nuova.
-const VERSIONE = 'terralibera-2026-12-22-1';
+const VERSIONE = 'terralibera-2026-12-23-1';
 const FILE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './privacy.html', './diario.html'];
 const PERCORSI = FILE.map(f => new URL(f, self.location.href).pathname);
 const ULTIMA_DIFETTOSA = 'terralibera-2026-12-14-1';   // fino a questa versione le altre pagine potevano aprirsi come se fossero l'app
