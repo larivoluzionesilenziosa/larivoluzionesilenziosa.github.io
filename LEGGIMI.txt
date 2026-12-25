@@ -12,7 +12,5 @@ icon-*.png             le icone
 La-rivoluzione-silenziosa-saggio.pdf   il saggio teorico (lo apre la sezione «Insieme» delle idee)
 .nojekyll              fa pubblicare a GitHub anche la cartella .well-known
 
-Il vecchio gioco.html non serve più: se è ancora nel repository, va cancellato.
-
 Per il Play Store servirà anche il file .well-known/assetlinks.json:
 lo dà PWABuilder, e poi quello definitivo il Play Console (vedi la guida).
